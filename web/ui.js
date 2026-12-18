@@ -159,13 +159,61 @@ function detail(i,random=false){
       if(!confirm('Удалить встречу из планов?'))return;
       state.plans.splice(i,1);$('modal').close();save();refresh();
     };
-    $('invite').onclick=async()=>{
-      const msg=`Давай встретимся ${fmt(start)} МСК! ${desc(c)}. ${map(c)}`;
-      try{await navigator.clipboard.writeText(msg);$('invite').textContent='Скопировано';}
-      catch{$('copy').hidden=false;$('copy').value=msg;$('copy').select();}
-    };
+    $('invite').onclick=()=>invitation(c,start,i);
     $('calendar').onclick=()=>calendar(c,start);
   }
+}
+async function invitation(c,start,i){
+  const day=new Date(start.slice(0,10)+'T12:00Z').toLocaleDateString('ru-RU',
+    {weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const when=day[0].toUpperCase()+day.slice(1)+' · '+start.slice(11,16)+' МСК';
+  const place=desc(c);
+  const msg=`Приглашаю тебя на свидание ♥\n${when}\nВстречаемся здесь — ${place}\n${map(c)}\n\nОчень жду нашей встречи!`;
+  modal(`<div style="text-align:center">
+    <canvas id="postcard" style="width:100%;border-radius:16px" role="img"
+      aria-label="Приглашаю тебя на свидание. ${esc(when)}. ${esc(place)}"></canvas>
+    <p>${link(map(c),'Место встречи на карте ↗')}</p>
+    <button class="primary" id="png" disabled>Скачать открытку</button>
+    <button id="copyText">Скопировать текст</button>
+    <textarea id="manual" hidden readonly aria-label="Текст приглашения"></textarea>
+    <br><button class="link" id="backPlan">← К встрече</button></div>`);
+  const canvas=$('postcard'),download=$('png'),copy=$('copyText'),manual=$('manual');
+  $('backPlan').onclick=()=>detail(i);
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(msg);copy.textContent='Скопировано ✓';}
+    catch{manual.hidden=false;manual.value=msg;manual.select();manual.scrollIntoView({block:'nearest'});}
+  };
+  const photo=new Image();
+  photo.src=img(c.pic);
+  try{await photo.decode();}catch{photo.src=img(1);await photo.decode();}
+  await document.fonts.ready;
+  const ctx=canvas.getContext('2d');
+  ctx.font='38px Manrope, Arial';
+  const lines=[''];
+  for(const word of place.split(/\s+/)){
+    const text=(lines.at(-1)+' '+word).trim();
+    if(ctx.measureText(text).width>930)lines.push(word);
+    else lines[lines.length-1]=text;
+  }
+  canvas.width=1080;canvas.height=850+lines.length*54;
+  ctx.fillStyle='#fbf1e8';ctx.fillRect(0,0,1080,canvas.height);
+  const scale=Math.max(1080/photo.width,420/photo.height);
+  ctx.drawImage(photo,(photo.width-1080/scale)/2,(photo.height-420/scale)/2,1080/scale,420/scale,0,0,1080,420);
+  ctx.textAlign='center';
+  function line(text,y,font,color='#902c46'){
+    ctx.fillStyle=color;ctx.font=font;ctx.fillText(text,540,y,960);
+  }
+  line('♥',496,'52px Georgia');
+  line('Приглашаю тебя на свидание',588,'italic 72px Georgia','#281e23');
+  line(when,680,'bold 40px Manrope, Arial');
+  lines.forEach((s,n)=>line(s,754+n*54,'38px Manrope, Arial','#382c30'));
+  line('Очень жду нашей встречи!',canvas.height-57,'italic 44px Georgia');
+  download.disabled=false;
+  download.onclick=()=>{
+    const a=document.createElement('a');
+    a.download='Vdvoem-'+start.slice(0,10)+'.png';
+    a.href=canvas.toDataURL('image/png');a.click();
+  };
 }
 function calendar(c,start){
   const utc=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
