@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import secrets
+import shutil
 import subprocess
 import sys
 
@@ -13,13 +14,27 @@ def binaries():
 
 def start():
     import psycopg
-    home = Path(os.environ['LOCALAPPDATA'])/'Vdvoem'/'mirny'/'pg19'
+    home = Path(os.getenv('VDVOEM_HOME') or Path(os.environ['LOCALAPPDATA'])/'Vdvoem'/'mirny'/'pg19')
     home.mkdir(parents=True,exist_ok=True)
+    # initdb Windows подставляет путь двоичных файлов в SQL при загрузке.
+    # Используем копию вне каталога с кириллицей, сохраняя исходную поставку.
+    tools = binaries()
+    if not str(home).isascii():
+        import ctypes
+        buf = ctypes.create_unicode_buffer(32768)
+        if ctypes.windll.kernel32.GetShortPathNameW(str(home),buf,len(buf)) and buf.value.isascii():
+            home = Path(buf.value)
+    if not str(tools).isascii():
+        local = home/'runtime'
+        if not (local/'ready').is_file():
+            shutil.copytree(tools.parent,local,dirs_exist_ok=True)
+            (local/'ready').touch()
+        tools = local/'bin'
     data = home/'data'
     key = home/'local.pass'
     def run(command,*args):
         with (home/'setup.log').open('ab') as log:
-            return subprocess.run([str(binaries()/(command+'.exe')),*map(str,args)],
+            return subprocess.run([str(tools/(command+'.exe')),*map(str,args)],
                                   stdout=log,stderr=log,stdin=subprocess.DEVNULL,
                                   creationflags=subprocess.CREATE_NO_WINDOW).returncode
     if not (data/'PG_VERSION').exists():

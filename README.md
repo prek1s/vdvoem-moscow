@@ -48,7 +48,7 @@ $env:PGCLIENTENCODING='UTF8'
 psql -h localhost -U postgres -d vdvoem -v ON_ERROR_STOP=1 -f sql/schema.sql -f sql/seed.sql
 ```
 
-В VS Code или pgAdmin можно открыть sql/check.sql и проверить число сеансов, оценки и встречи. Для переноса на собственный сервер уберите переменную VDVOEM_DSN после сеанса командой `Remove-Item Env:VDVOEM_DSN`. Она имеет приоритет над переносным режимом.
+В VS Code или pgAdmin можно открыть sql/check.sql и проверить число сеансов, оценки и встречи. Чтобы вернуться к переносному режиму, уберите переменную VDVOEM_DSN командой `Remove-Item Env:VDVOEM_DSN`. Она имеет приоритет над переносным режимом.
 
 ## Переносной PostgreSQL
 
@@ -58,7 +58,7 @@ psql -h localhost -U postgres -d vdvoem -v ON_ERROR_STOP=1 -f sql/schema.sql -f 
 .\postgres\bin\pg_ctl.exe -D "$env:LOCALAPPDATA\Vdvoem\mirny\pg19\data" stop -m fast
 ```
 
-Остановка браузера не останавливает PostgreSQL. Следующий запуск программы запустит остановленный кластер. При ошибке смотрите setup.log и postgres.log в каталоге данных. Альтернативный режим запуска — `Vdvoem.exe --local`.
+При кириллице в пути программы серверные файлы копируются в профиль при первом запуске. Когда путь самого профиля содержит кириллицу и запуск завершается ошибкой, перед запуском укажите доступный каталог с латинским именем, например `$env:VDVOEM_HOME='C:\Study\VdvoemDB'`. Тогда в команде остановки укажите `$env:VDVOEM_HOME\data`. Остановка браузера не останавливает PostgreSQL. Следующий запуск программы запустит остановленный кластер. При ошибке смотрите setup.log и postgres.log в каталоге данных. Альтернативный режим запуска — `Vdvoem.exe --local`.
 
 ## Проверка и сборка
 

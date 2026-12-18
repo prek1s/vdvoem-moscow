@@ -46,3 +46,16 @@ li{margin:9px 0}textarea{width:100%;height:150px}.when{font-weight:bold;color:va
 @media(max-width:940px){#grid,#builder{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:0}nav button{padding:10px}.bar{font-size:13px}.brand{font-size:24px}}
 @media(max-width:760px){nav{position:fixed;bottom:0;left:0;right:0;background:white;justify-content:space-around;z-index:3;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 12px #23141509}nav button{font-size:12px;padding:10px 7px}body{padding-bottom:77px}.hero{grid-template-columns:1fr;margin-top:18px}.hero img{height:150px;grid-row:1}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{gap:5px}.bar{min-height:63px}#sources{padding:5px}h2{font-size:29px}#kinds button{padding:8px 11px}#detail{padding:20px}}
 @media(max-width:620px){#grid,#builder{grid-template-columns:minmax(0,1fr)}.section select{font-size:13px;height:39px}.hero p{font-size:14px}#dates button{padding:5px}#builder{padding:17px}.bar{gap:0}.brand{font-size:22px}}
+
+@media(max-width:480px){
+  .filters{grid-template-columns:minmax(0,1fr)}
+  .filters label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .filters input[type=date],.filters input[type=number],.filters select{width:55%;font-size:14px}
+  #reset{margin:0;padding:5px}
+  #dates{justify-content:space-between}
+  #dates button{font-size:12px;padding:4px 2px}
+  nav button{padding:9px 5px}
+  .bar{flex-wrap:nowrap}
+  .bar #sources{font-size:12px}
+  .hero>div{padding:24px}
+}

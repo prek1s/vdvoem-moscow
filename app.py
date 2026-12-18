@@ -242,4 +242,4 @@ if __name__=='__main__':
         if sys.stderr:
             raise
         import ctypes
-        ctypes.windll.user32.MessageBoxW(0,'Не удалось запустить «Вдвоём». Проверьте PostgreSQL. Для работы без БД запустите Vdvoem.exe --local.','Вдвоём',16)
+        ctypes.windll.user32.MessageBoxW(0,'Не удалось запустить «Вдвоём». Проверьте PostgreSQL и журнал setup.log. Если в пути профиля есть кириллица, укажите VDVOEM_HOME на доступный каталог с латинским именем. Для работы без БД запустите Vdvoem.exe --local.','Вдвоём',16)
