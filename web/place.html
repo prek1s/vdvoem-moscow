@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Место — Вдвоём</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/place.css">
+</head>
+<body>
+    <header class="topbar place-topbar">
+        <a class="brand" href="/"><span class="brand-mark">В</span><span>Вдвоём</span></a>
+        <a class="back-link" href="/">← На главный экран</a>
+    </header>
+    <main class="place-page">
+        <p id="place-error" class="api-error" hidden></p>
+        <section class="place-hero">
+            <img id="place-image" src="" alt="" loading="lazy">
+            <div class="place-heading">
+                <p id="place-type" class="eyebrow"></p>
+                <h1 id="place-name"></h1>
+                <p id="place-address" class="place-address"></p>
+                <div class="place-rating-row">
+                    <strong id="place-rating">Рейтинг уточняется</strong>
+                    <a id="place-maps" target="_blank" rel="noopener noreferrer">Найти в Яндекс.Картах ↗</a>
+                    <a id="place-official" target="_blank" rel="noopener noreferrer" hidden>Официальный сайт ↗</a>
+                </div>
+            </div>
+        </section>
+        <section class="place-details">
+            <article>
+                <h2>О месте</h2>
+                <p id="place-description"></p>
+            </article>
+            <article>
+                <h2>Практичная информация</h2>
+                <dl class="place-facts">
+                    <div><dt>Средний чек на двоих</dt><dd id="place-price"></dd></div>
+                    <div><dt>Длительность</dt><dd id="place-duration"></dd></div>
+                    <div><dt>Подходящие настроения</dt><dd id="place-moods"></dd></div>
+                </dl>
+            </article>
+        </section>
+        <section class="place-review">
+            <p class="eyebrow">Отзывы</p>
+            <blockquote id="place-review-text"></blockquote>
+            <p id="place-review-source" class="review-source"></p>
+        </section>
+    </main>
+    <script src="/place.js"></script>
+</body>
+</html>

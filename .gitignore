@@ -1,0 +1,15 @@
+__pycache__/
+.idea/
+.env
+*.pass
+*.log
+*.exe
+*.mp4
+postgres/
+build/
+dist/
+Vdvoem.html
+docs/*.docx
+docs/Команда*
+docs/Общее*
+*.zip
