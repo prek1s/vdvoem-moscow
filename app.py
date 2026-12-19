@@ -209,6 +209,18 @@ class Handler(BaseHTTPRequestHandler):
     do_POST=do_GET
 
 
+class PlannerServer(ThreadingHTTPServer):
+    # На Windows SO_REUSEADDR разрешает разным процессам слушать один порт.
+    allow_reuse_address = False
+    allow_reuse_port = False
+
+    def server_bind(self):
+        import socket
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
     global mode
     import portable
@@ -237,8 +249,10 @@ def main():
     for port in PORTS:
         url=f'http://{HOST}:{port}/'
         try:
-            server=ThreadingHTTPServer((HOST,port),Handler)
+            server=PlannerServer((HOST,port),Handler)
         except OSError:
+            if manual:
+                continue
             try:
                 conn=http.client.HTTPConnection(HOST,port,timeout=.4)
                 conn.request('GET','/clock')

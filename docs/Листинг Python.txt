@@ -210,6 +210,18 @@ class Handler(BaseHTTPRequestHandler):
     do_POST=do_GET
 
 
+class PlannerServer(ThreadingHTTPServer):
+    # На Windows SO_REUSEADDR разрешает разным процессам слушать один порт.
+    allow_reuse_address = False
+    allow_reuse_port = False
+
+    def server_bind(self):
+        import socket
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
     global mode
     import portable
@@ -238,8 +250,10 @@ def main():
     for port in PORTS:
         url=f'http://{HOST}:{port}/'
         try:
-            server=ThreadingHTTPServer((HOST,port),Handler)
+            server=PlannerServer((HOST,port),Handler)
         except OSError:
+            if manual:
+                continue
             try:
                 conn=http.client.HTTPConnection(HOST,port,timeout=.4)
                 conn.request('GET','/clock')
@@ -273,6 +287,216 @@ if __name__=='__main__':
             raise
         import ctypes
         ctypes.windll.user32.MessageBoxW(0,'Не удалось запустить «Вдвоём». Проверьте PostgreSQL и журнал setup.log. Если в пути профиля есть кириллица, укажите VDVOEM_HOME на доступный каталог с латинским именем. Для работы без БД запустите Vdvoem.exe --local.','Вдвоём',16)
+
+
+### control_sample.py
+"""Проверки общего ТЗ на исходном снимке, независимо от актуальной афиши."""
+import unittest
+from unittest.mock import patch
+from datetime import datetime
+import database as db
+import planner
+import sources
+
+
+class OriginalSample(unittest.TestCase):
+    catalog=db.read('../control/ideas_catalog')
+    snap=db.read('../control/ideas_snapshot')
+    rows=planner.cards(catalog,snap)
+    now=datetime(2026,12,14,15,30)
+
+    def ideas(self,day='2026-12-14',now=None,**args):
+        return planner.recommend(self.rows,now or self.now,day,**args)
+
+    def test_A1(self):
+        rows=self.ideas()
+        self.assertEqual(len(rows),18)
+        self.assertEqual(rows[0]['id'],'savva')
+        self.assertEqual([x['kind'] for x in rows[:3]],planner.KINDS[:3])
+
+    def test_A2(self):
+        self.assertEqual(len(self.ideas('2026-12-15',budget=0,kind='Прогулки')),3)
+        self.assertFalse(self.ideas('2026-12-15',budget=0,kind='Еда'))
+
+    def test_A3(self):
+        self.assertEqual([x['venue'] for x in self.ideas(budget=2200,kind='Еда')],['Saperavi Café'])
+        self.assertFalse(self.ideas(budget=2199,kind='Еда'))
+        self.assertFalse(self.ideas(budget=2200,kind='Еда',mood='Романтика'))
+
+    def test_A4(self):
+        a,b=({x['id'] for x in self.ideas(day)} for day in ('2026-12-14','2026-12-15'))
+        self.assertFalse({'gallery','skate'} & a)
+        self.assertTrue({'gallery','skate'}<=b)
+        self.assertIn('stars',a-b)
+
+    def test_A5(self):
+        def event(h,m):
+            return any(x.get('time')=='20:00' for x in self.ideas(now=self.now.replace(hour=h,minute=m)))
+        self.assertTrue(event(19,59))
+        self.assertFalse(event(20,0))
+
+    def test_A6(self):
+        # В исходной выборке нет кинотеатра. Используем только её источники.
+        with patch.dict(sources.CLUBS, {k:v for k,v in sources.CLUBS.items() if k in self.snap}, clear=True), patch('sources.fetch',side_effect=OSError):
+            data,errors=sources.refresh(self.catalog,self.snap)
+        self.assertEqual(len(errors),8)
+        self.assertEqual(data,self.snap)
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)
+
+
+### database.py
+"""Общий каталог. Все записи времени в БД относятся к Москве."""
+import json
+import os
+from pathlib import Path
+from uuid import UUID
+
+ROOT = Path(__file__).resolve().parent
+SCHEMA = ROOT / 'sql/schema.sql'
+DSN = os.getenv('VDVOEM_DSN')
+FIELDS = 'id title venue address kind moods price duration last note url pic priority closed months'.split()
+
+
+def read(name):
+    return json.loads((ROOT / ('data/' + name + '.json')).read_text('utf8'))
+
+
+def files():
+    return read('ideas_catalog'), read('ideas_snapshot'), read('catalog'), read('flowers')
+
+
+def connect():
+    import psycopg
+    if not DSN:
+        raise ValueError('Укажите VDVOEM_DSN')
+    return psycopg.connect(DSN, connect_timeout=4, options='-c search_path=vdvoem,pg_catalog')
+
+
+def insert(cur, table, *args):
+    # Имена таблиц задаются только в этом модуле.
+    cur.execute(f"INSERT INTO {table} VALUES ({','.join(['%s']*len(args))})", args)
+
+
+def source_rows(cur, key, value, url):
+    data = value['data']
+    insert(cur, 'источник', key, url, value['stamp'])
+    if isinstance(data, list):
+        for event in data:
+            insert(cur, 'событие', key, event['url'], event['date']+' '+event['time'],
+                   event['show'], event['price'], event.get('scene'), event.get('other'), event.get('fee'))
+    else:
+        insert(cur, 'ресторан', key, key, data['rating'], data['price'], data['total'], data['sample'])
+        for topic, count in data['mentions'].items():
+            insert(cur, 'тема', key, topic, count)
+
+
+def seed(cur, migrating=False):
+    from sources import urls
+    ideas, snap, points, flowers = files()
+    for n, x in enumerate(ideas):
+        item = {'priority': 0, 'closed': [], 'months': [], **x}
+        if migrating and cur.execute('SELECT 1 FROM идея WHERE код_идеи=%s',(x['id'],)).fetchone():
+            cur.execute("UPDATE идея SET порядок=%s,название=%s,место=%s,адрес=%s,категория=%s,настроения=%s,цена=%s,минут=%s,начать_до=%s,описание=%s,ссылка=%s,фото=%s,приоритет=%s,выходные=%s,месяцы=%s WHERE код_идеи=%s",
+                        (n,*(item[k] for k in FIELDS[1:]),x['id']))
+            continue
+        insert(cur, 'идея', x['id'], n, *(item[k] for k in FIELDS[1:]))
+    for key, url in urls(ideas).items():
+        if not migrating or not cur.execute('SELECT 1 FROM источник WHERE код_источника=%s',(key,)).fetchone():
+            source_rows(cur, key, snap[key], url)
+    for n, x in enumerate(points + flowers):
+        attrs = {k:v for k,v in x.items() if k not in
+                 ('id','name','type','coords','avg_price','avg_check_2','duration')}
+        if migrating and cur.execute('SELECT 1 FROM точка WHERE код_точки=%s',(x['id'],)).fetchone():
+            cur.execute("UPDATE точка SET порядок=%s,название=%s,вид=%s,широта=%s,долгота=%s,цена=%s,минут=%s,свойства=%s WHERE код_точки=%s",
+                        (n,x['name'],x.get('type','Цветы'),*x['coords'],x.get('avg_price',x.get('avg_check_2')),x.get('duration',15),json.dumps(attrs),x['id']))
+            continue
+        insert(cur, 'точка', x['id'], n, x['name'], x.get('type','Цветы'), *x['coords'],
+               x.get('avg_price', x.get('avg_check_2')), x.get('duration',15),
+               json.dumps(attrs, ensure_ascii=False))
+
+
+def init():
+    with connect() as db:
+        db.execute(SCHEMA.read_text('utf8'))
+        db.execute('LOCK TABLE идея IN EXCLUSIVE MODE')
+        if not db.execute('SELECT 1 FROM идея LIMIT 1').fetchone():
+            seed(db)
+        elif not db.execute("SELECT 1 FROM источник WHERE код_источника='kino'").fetchone():
+            # Сохраняем старые точки, на которые могут ссылаться личные планы.
+            db.execute("UPDATE идея SET порядок=-порядок-1 WHERE порядок>=0")
+            db.execute("UPDATE точка SET порядок=-порядок-1 WHERE порядок>=0")
+            seed(db,migrating=True)
+        # Исправление старого варианта контрольной прогулки Б4–Б6.
+        db.execute("UPDATE идея SET название='Огни набережной', минут=60, начать_до='21:00' WHERE код_идеи='river' AND название='Софийская набережная' AND минут=45")
+        db.execute("UPDATE точка SET минут=60 WHERE код_точки='river' AND название='Софийская набережная' AND минут=45")
+
+
+def load():
+    with connect() as db:
+        db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+        ideas, points, flowers, snap = [], [], [], {}
+        for key, _, *row in db.execute('SELECT * FROM идея WHERE порядок>=0 ORDER BY порядок'):
+            item = dict(zip(FIELDS, [key]+row))
+            item['last'] = item['last'].strftime('%H:%M')
+            ideas.append(item)
+        for key, _, stamp in db.execute('SELECT * FROM источник'):
+            snap[key] = dict(stamp=stamp.isoformat(timespec='minutes'), data=[])
+        for idea, key, rating, price, total, sample in db.execute('SELECT * FROM ресторан'):
+            snap[key]['data'] = dict(rating=float(rating), price=price, total=total,
+                                     sample=sample, mentions={})
+        for key, name, count in db.execute('SELECT код_источника, название, упоминания FROM тема JOIN ресторан USING(код_идеи)'):
+            snap[key]['data']['mentions'][name] = count
+        for key, link, start, title, price, scene, other, fee in db.execute('SELECT * FROM событие ORDER BY начало, ссылка'):
+            snap[key]['data'].append(dict(date=str(start.date()), time=start.strftime('%H:%M'),
+                                          url=link, show=title, price=price, scene=scene, other=other, fee=fee))
+        for key, _, name, kind, lat, lon, price, minutes, props in db.execute('SELECT * FROM точка WHERE порядок>=0 ORDER BY порядок'):
+            item = dict(props, id=key, name=name, coords=[lat,lon])
+            if kind == 'Цветы':
+                flowers.append(dict(item, avg_price=price))
+            else:
+                points.append(dict(item, type=kind, avg_check_2=price, duration=minutes))
+    return ideas, snap, points, flowers
+
+
+def update(key, value, url):
+    with connect() as db:
+        old = db.execute('SELECT обновлён FROM источник WHERE код_источника=%s FOR UPDATE',(key,)).fetchone()
+        if old and old[0].isoformat(timespec='minutes') > value['stamp']:
+            return
+        for table in ('ресторан', 'событие', 'источник'):
+            db.execute(f'DELETE FROM {table} WHERE код_источника=%s', (key,))
+        source_rows(db, key, value, url)
+
+
+def personal(profile, state=None):
+    """Профиль генерирует браузер. Смена личного списка атомарна."""
+    code = UUID(profile)
+    with connect() as db:
+        if state is None:
+            def joined(table, order):
+                return db.execute('SELECT подробности,'+order+' FROM '+table+
+                                  ' JOIN карточка USING(профиль,код_карточки) WHERE профиль=%s ORDER BY '+order,(code,))
+            return dict(favs=[x for x,_ in joined('избранное','порядок')],
+                        plans=[dict(card=x, start=t.isoformat(timespec='minutes'))
+                               for x,t in joined('встреча','начало')])
+        db.execute('DELETE FROM карточка WHERE профиль=%s',(code,))
+        cards = {x['id']:x for x in state['favs'] + [p['card'] for p in state['plans']]}
+        for key, card in cards.items():
+            insert(db, 'карточка', code, key, card['title'], json.dumps(card, ensure_ascii=False))
+            for n, point in enumerate(card.get('steps', []), 1):
+                insert(db, 'остановка', code, key, n, point['id'])
+        for n, card in enumerate(state['favs']):
+            insert(db, 'избранное', code, card['id'], n)
+        for p in state['plans']:
+            insert(db, 'встреча', code, p['card']['id'], p['start'])
+        return {'ok': True}
+
+
+if __name__ == '__main__':
+    init()
+    print('Число записей в каждом наборе:', list(map(len,load())))
 
 
 ### planner.py
@@ -492,154 +716,59 @@ def recommend(rows,now,day,budget=None,mood='',kind=''):
     return [x for batch in zip_longest(*groups.values()) for x in batch if x]
 
 
-### database.py
-"""Общий каталог. Все записи времени в БД относятся к Москве."""
-import json
+### portable.py
+"""Отдельный кластер для демонстрации на Windows. Системные службы не изменяются."""
 import os
 from pathlib import Path
-from uuid import UUID
-
-ROOT = Path(__file__).resolve().parent
-SCHEMA = ROOT / 'sql/schema.sql'
-DSN = os.getenv('VDVOEM_DSN')
-FIELDS = 'id title venue address kind moods price duration last note url pic priority closed months'.split()
+import secrets
+import shutil
+import subprocess
+import sys
 
 
-def read(name):
-    return json.loads((ROOT / ('data/' + name + '.json')).read_text('utf8'))
+def binaries():
+    root = Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent
+    return root/'postgres'/'bin'
 
 
-def files():
-    return read('ideas_catalog'), read('ideas_snapshot'), read('catalog'), read('flowers')
-
-
-def connect():
+def start():
     import psycopg
-    if not DSN:
-        raise ValueError('Укажите VDVOEM_DSN')
-    return psycopg.connect(DSN, connect_timeout=4, options='-c search_path=vdvoem,pg_catalog')
-
-
-def insert(cur, table, *args):
-    # Имена таблиц задаются только в этом модуле.
-    cur.execute(f"INSERT INTO {table} VALUES ({','.join(['%s']*len(args))})", args)
-
-
-def source_rows(cur, key, value, url):
-    data = value['data']
-    insert(cur, 'источник', key, url, value['stamp'])
-    if isinstance(data, list):
-        for event in data:
-            insert(cur, 'событие', key, event['url'], event['date']+' '+event['time'],
-                   event['show'], event['price'], event.get('scene'), event.get('other'), event.get('fee'))
-    else:
-        insert(cur, 'ресторан', key, key, data['rating'], data['price'], data['total'], data['sample'])
-        for topic, count in data['mentions'].items():
-            insert(cur, 'тема', key, topic, count)
-
-
-def seed(cur, migrating=False):
-    from sources import urls
-    ideas, snap, points, flowers = files()
-    for n, x in enumerate(ideas):
-        item = {'priority': 0, 'closed': [], 'months': [], **x}
-        if migrating and cur.execute('SELECT 1 FROM идея WHERE код_идеи=%s',(x['id'],)).fetchone():
-            cur.execute("UPDATE идея SET порядок=%s,название=%s,место=%s,адрес=%s,категория=%s,настроения=%s,цена=%s,минут=%s,начать_до=%s,описание=%s,ссылка=%s,фото=%s,приоритет=%s,выходные=%s,месяцы=%s WHERE код_идеи=%s",
-                        (n,*(item[k] for k in FIELDS[1:]),x['id']))
-            continue
-        insert(cur, 'идея', x['id'], n, *(item[k] for k in FIELDS[1:]))
-    for key, url in urls(ideas).items():
-        if not migrating or not cur.execute('SELECT 1 FROM источник WHERE код_источника=%s',(key,)).fetchone():
-            source_rows(cur, key, snap[key], url)
-    for n, x in enumerate(points + flowers):
-        attrs = {k:v for k,v in x.items() if k not in
-                 ('id','name','type','coords','avg_price','avg_check_2','duration')}
-        if migrating and cur.execute('SELECT 1 FROM точка WHERE код_точки=%s',(x['id'],)).fetchone():
-            cur.execute("UPDATE точка SET порядок=%s,название=%s,вид=%s,широта=%s,долгота=%s,цена=%s,минут=%s,свойства=%s WHERE код_точки=%s",
-                        (n,x['name'],x.get('type','Цветы'),*x['coords'],x.get('avg_price',x.get('avg_check_2')),x.get('duration',15),json.dumps(attrs),x['id']))
-            continue
-        insert(cur, 'точка', x['id'], n, x['name'], x.get('type','Цветы'), *x['coords'],
-               x.get('avg_price', x.get('avg_check_2')), x.get('duration',15),
-               json.dumps(attrs, ensure_ascii=False))
-
-
-def init():
-    with connect() as db:
-        db.execute(SCHEMA.read_text('utf8'))
-        db.execute('LOCK TABLE идея IN EXCLUSIVE MODE')
-        if not db.execute('SELECT 1 FROM идея LIMIT 1').fetchone():
-            seed(db)
-        elif not db.execute("SELECT 1 FROM источник WHERE код_источника='kino'").fetchone():
-            # Сохраняем старые точки, на которые могут ссылаться личные планы.
-            db.execute("UPDATE идея SET порядок=-порядок-1 WHERE порядок>=0")
-            db.execute("UPDATE точка SET порядок=-порядок-1 WHERE порядок>=0")
-            seed(db,migrating=True)
-
-
-def load():
-    with connect() as db:
-        db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
-        ideas, points, flowers, snap = [], [], [], {}
-        for key, _, *row in db.execute('SELECT * FROM идея WHERE порядок>=0 ORDER BY порядок'):
-            item = dict(zip(FIELDS, [key]+row))
-            item['last'] = item['last'].strftime('%H:%M')
-            ideas.append(item)
-        for key, _, stamp in db.execute('SELECT * FROM источник'):
-            snap[key] = dict(stamp=stamp.isoformat(timespec='minutes'), data=[])
-        for idea, key, rating, price, total, sample in db.execute('SELECT * FROM ресторан'):
-            snap[key]['data'] = dict(rating=float(rating), price=price, total=total,
-                                     sample=sample, mentions={})
-        for key, name, count in db.execute('SELECT код_источника, название, упоминания FROM тема JOIN ресторан USING(код_идеи)'):
-            snap[key]['data']['mentions'][name] = count
-        for key, link, start, title, price, scene, other, fee in db.execute('SELECT * FROM событие ORDER BY начало, ссылка'):
-            snap[key]['data'].append(dict(date=str(start.date()), time=start.strftime('%H:%M'),
-                                          url=link, show=title, price=price, scene=scene, other=other, fee=fee))
-        for key, _, name, kind, lat, lon, price, minutes, props in db.execute('SELECT * FROM точка WHERE порядок>=0 ORDER BY порядок'):
-            item = dict(props, id=key, name=name, coords=[lat,lon])
-            if kind == 'Цветы':
-                flowers.append(dict(item, avg_price=price))
-            else:
-                points.append(dict(item, type=kind, avg_check_2=price, duration=minutes))
-    return ideas, snap, points, flowers
-
-
-def update(key, value, url):
-    with connect() as db:
-        old = db.execute('SELECT обновлён FROM источник WHERE код_источника=%s FOR UPDATE',(key,)).fetchone()
-        if old and old[0].isoformat(timespec='minutes') > value['stamp']:
-            return
-        for table in ('ресторан', 'событие', 'источник'):
-            db.execute(f'DELETE FROM {table} WHERE код_источника=%s', (key,))
-        source_rows(db, key, value, url)
-
-
-def personal(profile, state=None):
-    """Профиль генерирует браузер. Смена личного списка атомарна."""
-    code = UUID(profile)
-    with connect() as db:
-        if state is None:
-            def joined(table, order):
-                return db.execute('SELECT подробности,'+order+' FROM '+table+
-                                  ' JOIN карточка USING(профиль,код_карточки) WHERE профиль=%s ORDER BY '+order,(code,))
-            return dict(favs=[x for x,_ in joined('избранное','порядок')],
-                        plans=[dict(card=x, start=t.isoformat(timespec='minutes'))
-                               for x,t in joined('встреча','начало')])
-        db.execute('DELETE FROM карточка WHERE профиль=%s',(code,))
-        cards = {x['id']:x for x in state['favs'] + [p['card'] for p in state['plans']]}
-        for key, card in cards.items():
-            insert(db, 'карточка', code, key, card['title'], json.dumps(card, ensure_ascii=False))
-            for n, point in enumerate(card.get('steps', []), 1):
-                insert(db, 'остановка', code, key, n, point['id'])
-        for n, card in enumerate(state['favs']):
-            insert(db, 'избранное', code, card['id'], n)
-        for p in state['plans']:
-            insert(db, 'встреча', code, p['card']['id'], p['start'])
-        return {'ok': True}
-
-
-if __name__ == '__main__':
-    init()
-    print('Число записей в каждом наборе:', list(map(len,load())))
+    home = Path(os.getenv('VDVOEM_HOME') or Path(os.environ['LOCALAPPDATA'])/'Vdvoem'/'mirny'/'pg19')
+    home.mkdir(parents=True,exist_ok=True)
+    # initdb Windows подставляет путь двоичных файлов в SQL при загрузке.
+    # Используем копию вне каталога с кириллицей, сохраняя исходную поставку.
+    tools = binaries()
+    if not str(home).isascii():
+        import ctypes
+        buf = ctypes.create_unicode_buffer(32768)
+        if ctypes.windll.kernel32.GetShortPathNameW(str(home),buf,len(buf)) and buf.value.isascii():
+            home = Path(buf.value)
+    if not str(tools).isascii():
+        local = home/'runtime'
+        if not (local/'ready').is_file():
+            shutil.copytree(tools.parent,local,dirs_exist_ok=True)
+            (local/'ready').touch()
+        tools = local/'bin'
+    data = home/'data'
+    key = home/'local.pass'
+    def run(command,*args):
+        with (home/'setup.log').open('ab') as log:
+            return subprocess.run([str(tools/(command+'.exe')),*map(str,args)],
+                                  stdout=log,stderr=log,stdin=subprocess.DEVNULL,
+                                  creationflags=subprocess.CREATE_NO_WINDOW).returncode
+    if not (data/'PG_VERSION').exists():
+        if not key.exists():
+            key.write_text(secrets.token_hex(24),encoding='ascii')
+        if run('initdb','-D',data,'-U','vdvoem','-E','UTF8','--locale=C','-A','scram-sha-256','--pwfile',key):
+            raise RuntimeError('Не удалось создать локальный кластер. См. setup.log')
+    if run('pg_ctl','-D',data,'status'):
+        if run('pg_ctl','-D',data,'-l',home/'postgres.log','-o','-h 127.0.0.1 -p 54837','-w','start'):
+            raise RuntimeError('Не удалось запустить PostgreSQL на порту 54837.')
+    dsn='host=127.0.0.1 port=54837 user=vdvoem password='+key.read_text('ascii').strip()
+    with psycopg.connect(dsn,dbname='postgres',autocommit=True) as db:
+        if not db.execute("SELECT 1 FROM pg_database WHERE datname='vdvoem'").fetchone():
+            db.execute('CREATE DATABASE vdvoem')
+    return dsn+' dbname=vdvoem'
 
 
 ### sources.py
@@ -745,61 +874,6 @@ def refresh(catalog, old, save=None):
             except Exception:
                 errors.append(k)
     return data,errors
-
-
-### portable.py
-"""Отдельный кластер для демонстрации на Windows. Системные службы не изменяются."""
-import os
-from pathlib import Path
-import secrets
-import shutil
-import subprocess
-import sys
-
-
-def binaries():
-    root = Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent
-    return root/'postgres'/'bin'
-
-
-def start():
-    import psycopg
-    home = Path(os.getenv('VDVOEM_HOME') or Path(os.environ['LOCALAPPDATA'])/'Vdvoem'/'mirny'/'pg19')
-    home.mkdir(parents=True,exist_ok=True)
-    # initdb Windows подставляет путь двоичных файлов в SQL при загрузке.
-    # Используем копию вне каталога с кириллицей, сохраняя исходную поставку.
-    tools = binaries()
-    if not str(home).isascii():
-        import ctypes
-        buf = ctypes.create_unicode_buffer(32768)
-        if ctypes.windll.kernel32.GetShortPathNameW(str(home),buf,len(buf)) and buf.value.isascii():
-            home = Path(buf.value)
-    if not str(tools).isascii():
-        local = home/'runtime'
-        if not (local/'ready').is_file():
-            shutil.copytree(tools.parent,local,dirs_exist_ok=True)
-            (local/'ready').touch()
-        tools = local/'bin'
-    data = home/'data'
-    key = home/'local.pass'
-    def run(command,*args):
-        with (home/'setup.log').open('ab') as log:
-            return subprocess.run([str(tools/(command+'.exe')),*map(str,args)],
-                                  stdout=log,stderr=log,stdin=subprocess.DEVNULL,
-                                  creationflags=subprocess.CREATE_NO_WINDOW).returncode
-    if not (data/'PG_VERSION').exists():
-        if not key.exists():
-            key.write_text(secrets.token_hex(24),encoding='ascii')
-        if run('initdb','-D',data,'-U','vdvoem','-E','UTF8','--locale=C','-A','scram-sha-256','--pwfile',key):
-            raise RuntimeError('Не удалось создать локальный кластер. См. setup.log')
-    if run('pg_ctl','-D',data,'status'):
-        if run('pg_ctl','-D',data,'-l',home/'postgres.log','-o','-h 127.0.0.1 -p 54837','-w','start'):
-            raise RuntimeError('Не удалось запустить PostgreSQL на порту 54837.')
-    dsn='host=127.0.0.1 port=54837 user=vdvoem password='+key.read_text('ascii').strip()
-    with psycopg.connect(dsn,dbname='postgres',autocommit=True) as db:
-        if not db.execute("SELECT 1 FROM pg_database WHERE datname='vdvoem'").fetchone():
-            db.execute('CREATE DATABASE vdvoem')
-    return dsn+' dbname=vdvoem'
 
 
 ### test_planner.py

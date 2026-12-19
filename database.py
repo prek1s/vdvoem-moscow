@@ -79,6 +79,9 @@ def init():
             db.execute("UPDATE идея SET порядок=-порядок-1 WHERE порядок>=0")
             db.execute("UPDATE точка SET порядок=-порядок-1 WHERE порядок>=0")
             seed(db,migrating=True)
+        # Исправление старого варианта контрольной прогулки Б4–Б6.
+        db.execute("UPDATE идея SET название='Огни набережной', минут=60, начать_до='21:00' WHERE код_идеи='river' AND название='Софийская набережная' AND минут=45")
+        db.execute("UPDATE точка SET минут=60 WHERE код_точки='river' AND название='Софийская набережная' AND минут=45")
 
 
 def load():
