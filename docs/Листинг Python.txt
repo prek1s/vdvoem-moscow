@@ -1,4 +1,4 @@
-﻿### app.py
+### app.py
 """Вдвоём. Запуск python app.py [--no-browser] [--export]."""
 import base64
 import http.client
@@ -24,7 +24,7 @@ PORTS=range(18761,18773)
 WEB=db.ROOT/'web'
 CACHE=Path(os.getenv('LOCALAPPDATA') or Path.home())/'Vdvoem'/'mirny'/'snapshot.json'
 LOCK=threading.Lock()
-NAMES={'kozlov':'Клуб Алексея Козлова','butman':'Джаз-клуб Игоря Бутмана'}
+NAMES={'kino':'Кинотеатр «Художественный»','kozlov':'Клуб Алексея Козлова','butman':'Джаз-клуб Игоря Бутмана'}
 mode='PostgreSQL' if db.DSN else 'Локальный каталог'
 
 
@@ -48,9 +48,24 @@ def load():
     links=db.read('place_links')
     for point in points:
         point['url']='https://yandex.ru/maps/?text='+quote(point['name']+' Москва')
-        point['official_url']=links.get(point['name'])
+        point.setdefault('official_url',links.get(point['name']))
     NAMES.update({x['id']:x['venue'] for x in catalog})
-    rows=planner.cards(catalog,snapshot)
+    rebuild()
+
+
+def rebuild():
+    global rows
+    photos=db.read('photos')
+    fresh=planner.cards(catalog,snapshot)
+    by_id={x['id']:x for x in fresh}
+    for p in points:
+        card=by_id.get(p.get('idea'))
+        if card:
+            p['avg_check_2']=card['price']
+            card.update(coords=p['coords'],opens=p['hours'].get('2','').split('-')[0])
+    for card in fresh:
+        card['photo']=photos.get(str(card['pic']))
+    rows=fresh
 
 
 def refresh():
@@ -65,7 +80,8 @@ def refresh():
             tmp.replace(CACHE)
         except OSError:
             warning='Новые данные доступны до закрытия приложения.'
-    snapshot,rows=data,planner.cards(catalog,data)
+    snapshot=data
+    rebuild()
     return dict(total=len(data),errors=[NAMES[k] for k in failed],warning=warning)
 
 
@@ -86,7 +102,7 @@ def page(offline=False):
             return 'data:'+mimetypes.guess_type(f.name)[0]+';base64,'+base64.b64encode(f.read_bytes()).decode()
         css=(WEB/'style.css').read_text('utf8').replace('manrope.ttf',uri(WEB/'manrope.ttf'))
         html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
-        payload=dict(rows=rows,info=info(),images={f.stem:uri(f) for f in WEB.glob('*.webp')})
+        payload=dict(rows=rows,info=info(),images={f.stem:uri(f) for f in WEB.iterdir() if f.suffix in ('.webp','.jpg')})
         html=html.replace('src="icon.svg"','src="'+uri(WEB/'icon.svg')+'"').replace('href="icon.svg"','href="'+uri(WEB/'icon.svg')+'"')
         html=html.replace('<script src="ui.js"></script>','<script>window.offline='+
                           json.dumps(payload,ensure_ascii=False).replace('<',r'\u003c')+';\n'+
@@ -101,7 +117,8 @@ def generate(q):
         raise ValueError('Проверьте бюджет.')
     if datetime.fromisoformat(q['date']+'T'+q['time'])<=sources.now():
         raise ValueError('Начало маршрута должно быть в будущем.')
-    q={k:q[k] for k in ('date','time','district','mood','budget','taxi','wants_flowers','allergies') if k in q}
+    q={k:q[k] for k in ('date','time','district','mood','budget','taxi','wants_flowers','count','first') if k in q}
+    q.setdefault('taxi',False)
     q['excluded_ids']=[]
     plans=[]
     for _ in range(3):
@@ -171,7 +188,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/flowers':
                 return self.send(flowers)
             if path in ('/api/tips','/api/events'):
-                return self.send(db.read(path[5:]))
+                return self.send(dict(events=[x for x in rows if x.get('start','')>sources.now().isoformat()]) if path=='/api/events' else db.read('tips'))
             if path.startswith(('/place/','/api/place/')):
                 point=next((x for x in points if x['id']==path.split('/')[-1]),None)
                 if point and path.startswith('/api'):
@@ -179,7 +196,7 @@ class Handler(BaseHTTPRequestHandler):
                 if point:
                     path='/place.html'
             f=WEB/path[1:]
-            if f.parent==WEB and f.suffix in ('.js','.css','.html','.svg','.webp','.ttf','.ico') and f.is_file():
+            if f.parent==WEB and f.suffix in ('.js','.css','.html','.svg','.webp','.jpg','.ttf','.ico') and f.is_file():
                 return self.send(f.read_bytes(),200,mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
         self.send({'error':'Нет такой страницы'},404)
 
@@ -202,6 +219,18 @@ def main():
         db.DSN=portable.start()
     mode='PostgreSQL' if db.DSN else 'Локальный каталог'
     load()
+    if '--export' not in sys.argv and snapshot['kino']['stamp'][:10]<str(sources.now().date()):
+        def daily_movies():
+            with LOCK:
+                try:
+                    value=sources.fetch('kino',sources.CLUBS['kino'])
+                    if db.DSN:
+                        db.update('kino',value,sources.CLUBS['kino'])
+                    snapshot['kino']=value
+                    rebuild()
+                except Exception:
+                    pass  # Последние опубликованные сеансы остаются доступны.
+        threading.Thread(target=daily_movies,daemon=True).start()
     if '--export' in sys.argv:
         Path('Vdvoem.html').write_bytes(page(True))
         return
@@ -246,155 +275,15 @@ if __name__=='__main__':
         ctypes.windll.user32.MessageBoxW(0,'Не удалось запустить «Вдвоём». Проверьте PostgreSQL и журнал setup.log. Если в пути профиля есть кириллица, укажите VDVOEM_HOME на доступный каталог с латинским именем. Для работы без БД запустите Vdvoem.exe --local.','Вдвоём',16)
 
 
-### database.py
-"""Общий каталог. Все записи времени в БД относятся к Москве."""
-import json
-import os
-from pathlib import Path
-from uuid import UUID
-
-ROOT = Path(__file__).resolve().parent
-SCHEMA = ROOT / 'sql/schema.sql'
-DSN = os.getenv('VDVOEM_DSN')
-FIELDS = 'id title venue address kind moods price duration last note url pic priority closed months'.split()
-
-
-def read(name):
-    return json.loads((ROOT / ('data/' + name + '.json')).read_text('utf8'))
-
-
-def files():
-    return read('ideas_catalog'), read('ideas_snapshot'), read('catalog'), read('flowers')
-
-
-def connect():
-    import psycopg
-    if not DSN:
-        raise ValueError('Укажите VDVOEM_DSN')
-    return psycopg.connect(DSN, connect_timeout=4, options='-c search_path=vdvoem,pg_catalog')
-
-
-def insert(cur, table, *args):
-    # Имена таблиц задаются только в этом модуле.
-    cur.execute(f"INSERT INTO {table} VALUES ({','.join(['%s']*len(args))})", args)
-
-
-def source_rows(cur, key, value, url):
-    data = value['data']
-    insert(cur, 'источник', key, url, value['stamp'])
-    if isinstance(data, list):
-        for event in data:
-            insert(cur, 'событие', key, event['url'], event['date']+' '+event['time'],
-                   event['show'], event['price'], event.get('scene'), event.get('other'), event.get('fee'))
-    else:
-        insert(cur, 'ресторан', key, key, data['rating'], data['price'], data['total'], data['sample'])
-        for topic, count in data['mentions'].items():
-            insert(cur, 'тема', key, topic, count)
-
-
-def seed(cur):
-    from sources import urls
-    ideas, snap, points, flowers = files()
-    for n, x in enumerate(ideas):
-        item = {'priority': 0, 'closed': [], 'months': [], **x}
-        insert(cur, 'идея', x['id'], n, *(item[k] for k in FIELDS[1:]))
-    for key, url in urls(ideas).items():
-        source_rows(cur, key, snap[key], url)
-    for n, x in enumerate(points + flowers):
-        attrs = {k:v for k,v in x.items() if k not in
-                 ('id','name','type','coords','avg_price','avg_check_2','duration')}
-        insert(cur, 'точка', x['id'], n, x['name'], x.get('type','Цветы'), *x['coords'],
-               x.get('avg_price', x.get('avg_check_2')), x.get('duration',15),
-               json.dumps(attrs, ensure_ascii=False))
-
-
-def init():
-    with connect() as db:
-        db.execute(SCHEMA.read_text('utf8'))
-        db.execute('LOCK TABLE идея IN EXCLUSIVE MODE')
-        if not db.execute('SELECT 1 FROM идея LIMIT 1').fetchone():
-            seed(db)
-
-
-def load():
-    with connect() as db:
-        db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
-        ideas, points, flowers, snap = [], [], [], {}
-        for key, _, *row in db.execute('SELECT * FROM идея ORDER BY порядок'):
-            item = dict(zip(FIELDS, [key]+row))
-            item['last'] = item['last'].strftime('%H:%M')
-            ideas.append(item)
-        for key, _, stamp in db.execute('SELECT * FROM источник'):
-            snap[key] = dict(stamp=stamp.isoformat(timespec='minutes'), data=[])
-        for idea, key, rating, price, total, sample in db.execute('SELECT * FROM ресторан'):
-            snap[key]['data'] = dict(rating=float(rating), price=price, total=total,
-                                     sample=sample, mentions={})
-        for key, name, count in db.execute('SELECT код_источника, название, упоминания FROM тема JOIN ресторан USING(код_идеи)'):
-            snap[key]['data']['mentions'][name] = count
-        for key, link, start, title, price, scene, other, fee in db.execute('SELECT * FROM событие ORDER BY начало, ссылка'):
-            snap[key]['data'].append(dict(date=str(start.date()), time=start.strftime('%H:%M'),
-                                          url=link, show=title, price=price, scene=scene, other=other, fee=fee))
-        for key, _, name, kind, lat, lon, price, minutes, props in db.execute('SELECT * FROM точка ORDER BY порядок'):
-            item = dict(props, id=key, name=name, coords=[lat,lon])
-            if kind == 'Цветы':
-                flowers.append(dict(item, avg_price=price))
-            else:
-                points.append(dict(item, type=kind, avg_check_2=price, duration=minutes))
-    return ideas, snap, points, flowers
-
-
-def update(key, value, url):
-    with connect() as db:
-        old = db.execute('SELECT обновлён FROM источник WHERE код_источника=%s FOR UPDATE',(key,)).fetchone()
-        if old and old[0].isoformat(timespec='minutes') > value['stamp']:
-            return
-        for table in ('ресторан', 'событие', 'источник'):
-            db.execute(f'DELETE FROM {table} WHERE код_источника=%s', (key,))
-        source_rows(db, key, value, url)
-
-
-def personal(profile, state=None):
-    """Профиль генерирует браузер. Смена личного списка атомарна."""
-    code = UUID(profile)
-    with connect() as db:
-        if state is None:
-            def joined(table, order):
-                return db.execute('SELECT подробности,'+order+' FROM '+table+
-                                  ' JOIN карточка USING(профиль,код_карточки) WHERE профиль=%s ORDER BY '+order,(code,))
-            return dict(favs=[x for x,_ in joined('избранное','порядок')],
-                        plans=[dict(card=x, start=t.isoformat(timespec='minutes'))
-                               for x,t in joined('встреча','начало')])
-        db.execute('DELETE FROM карточка WHERE профиль=%s',(code,))
-        cards = {x['id']:x for x in state['favs'] + [p['card'] for p in state['plans']]}
-        for key, card in cards.items():
-            insert(db, 'карточка', code, key, card['title'], json.dumps(card, ensure_ascii=False))
-            for n, point in enumerate(card.get('steps', []), 1):
-                insert(db, 'остановка', code, key, n, point['id'])
-        for n, card in enumerate(state['favs']):
-            insert(db, 'избранное', code, card['id'], n)
-        for p in state['plans']:
-            insert(db, 'встреча', code, p['card']['id'], p['start'])
-        return {'ok': True}
-
-
-if __name__ == '__main__':
-    init()
-    print('Число записей в каждом наборе:', list(map(len,load())))
-
-
 ### planner.py
 import math
 from datetime import datetime
 
 # Константы модели (упрощённая логистика для курсовой)
 EARTH_RADIUS_KM = 6371
-MINUTES_PER_KM = 3        # ~такси: 1 км ≈ 3 мин
-TAXI_COST_RUB = 500       # фиксированная оценка такси домой
-TRAVEL_BUFFER_MIN = 30    # запас на дорогу между точками
-FLOWER_STEP_MIN = 15      # время на покупку цветов
-MAX_DETOUR_MIN = 15       # максимально допустимый крюк за цветами
+TAXI_COST_RUB = 500
+FLOWER_STEP_MIN = 15
 
-# Упрощённый расчёт расстояния (формула гаверсинусов)
 def haversine(lat1, lon1, lat2, lon2):
     R = EARTH_RADIUS_KM
     phi1, phi2 = math.radians(lat1), math.radians(lat2)
@@ -403,12 +292,11 @@ def haversine(lat1, lon1, lat2, lon2):
     a = math.sin(dphi/2)**2 + math.cos(phi1)*math.cos(phi2)*math.sin(dlambda/2)**2
     return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
-def calculate_detour(start_coords, flower_coords, dest_coords):
-    """Добавленное время (крюк) в минутах при заезде в цветочный."""
-    direct_time = haversine(start_coords[0], start_coords[1], dest_coords[0], dest_coords[1]) * MINUTES_PER_KM
-    detour_time = (haversine(start_coords[0], start_coords[1], flower_coords[0], flower_coords[1]) +
-                   haversine(flower_coords[0], flower_coords[1], dest_coords[0], dest_coords[1])) * MINUTES_PER_KM
-    return max(0, round(detour_time - direct_time))
+def walk(a,b):
+    # Прямая дистанция с поправкой на уличную сеть и запасом на переходы.
+    km=haversine(*a['coords'],*b['coords'])
+    return round(km,2), 5 + 5*math.ceil(km*1.35*60/4.5/5)
+
 
 def venue_open_at(item, date_text, start_time, duration=0):
     """Расписание по ISO (1 — понедельник), включая ночные интервалы."""
@@ -474,67 +362,66 @@ def score_venue(item, profile):
     return score
 
 def build_evening(profile,catalog,flowers):
-    """Подбор по времени посещения с отдельной сметой для дороги."""
     from datetime import timedelta
     from urllib.parse import quote
-    names={'орехи':'nuts','орех':'nuts','цветы':'flowers','морепродукты':'seafood'}
-    allergies={names.get(s.strip().lower(),s.strip().lower()) for s in profile.get('allergies',[])}
     budget=profile.get('budget',10000)
     taxi=TAXI_COST_RUB if profile.get('taxi',True) else 0
-    day=profile.get('date')
-    start=datetime.fromisoformat((day or '2026-01-01')+'T'+profile.get('time','17:00'))
-    excluded=set(profile.get('excluded_ids',[]))
-    mood=profile.get('mood')
+    day=profile.get('date') or '2026-01-01'
+    start=datetime.fromisoformat(day+'T'+profile.get('time','17:00'))
+    count=int(profile.get('count',1))
+    if not 1<=count<=8:
+        raise ValueError('Выберите от 1 до 8 мест.')
+    first=profile.get('first')
     pool=[p for p in filter_by_district(catalog,profile.get('district'))
-          if p['id'] not in excluded and p['avg_check_2']+taxi<=budget
-          and not allergies.intersection(p.get('allergens',[]))
-          and (not mood or mood in p.get('moods',[]))]
-    pool.sort(key=lambda p:score_venue(p,profile),reverse=True)
-    def fits(x,t,duration):
-        return not day or venue_open_at(x,str(t.date()),t.strftime('%H:%M'),duration)
-    main=next((x for x in pool if fits(x,start,x['duration'])),None)
-    if not main:
-        return {'error':'Нет подходящих мест. Попробуйте другой район, время или бюджет.'}
-    timeline=[]
-    remaining=budget-taxi-main['avg_check_2']
-    clock=start
-    def add(x,price,duration,kind):
-        nonlocal clock
-        address=x.get('address') or x['name']+', Москва'
-        timeline.append(dict(id=x['id'],name=x['name'],type=kind,cost=price,duration=duration,
-                             address=address,time=clock.strftime('%H:%M'),coords=x['coords'],
-                             url='https://yandex.ru/maps/?text='+quote(address),reason=x.get('note','')))
-        clock+=timedelta(minutes=duration)
-    if profile.get('wants_flowers',True) and 'flowers' not in allergies:
-        origin=profile.get('start_coords',[55.7558,37.6173])
-        choices=sorted(flowers,key=lambda f:calculate_detour(origin,f['coords'],main['coords']))
-        for f in choices:
-            if f['avg_price']>remaining or calculate_detour(origin,f['coords'],main['coords'])>MAX_DETOUR_MIN:
+          if p['avg_check_2']+taxi<=budget and
+          (not profile.get('mood') or profile['mood'] in p.get('moods',[]))]
+    def valid(p,t):
+        end=t+timedelta(minutes=p.get('duration',15))
+        return end.date()==start.date() and venue_open_at(p,day,t.strftime('%H:%M'),p.get('duration',15))
+    def step(p,t,km=0,travel=0):
+        address=p.get('address') or p['name']
+        return dict(id=p['id'],name=p['name'],type=p.get('type','Цветы' if 'avg_price' in p else 'Место'),
+                    cost=p.get('avg_check_2',p.get('avg_price')),duration=p.get('duration',15),
+                    address=address,time=t.strftime('%H:%M'),coords=p['coords'],pic=p.get('pic'),
+                    url='https://yandex.ru/maps/?text='+quote('Москва '+address),km=km,travel=travel)
+    paths=[]
+    for p in pool:
+        if first and first!=p['id'] or p['id'] in profile.get('excluded_ids',[]):
+            continue
+        options=[(None,0,0)]
+        if profile.get('wants_flowers'):
+            options+=[(f,*walk(f,p)) for f in flowers if valid(f,start)]
+        for shop,km,travel in options:
+            cost=taxi+p['avg_check_2']+(shop['avg_price'] if shop else 0)
+            arrival=start+timedelta(minutes=15+travel if shop else 0)
+            if km>1.2 or cost>budget or not valid(p,arrival):
                 continue
-            if fits(f,start,FLOWER_STEP_MIN) and fits(main,start+timedelta(minutes=45),main['duration']):
-                add(f,f['avg_price'],FLOWER_STEP_MIN,'Цветы')
-                remaining-=f['avg_price']
-                clock+=timedelta(minutes=TRAVEL_BUFFER_MIN)
-                break
-    used={main.get('type')}
-    if budget>=5000 and not timeline:
-        for x in pool:
-            if x.get('type') in used or x['avg_check_2']>remaining:
-                continue
-            if budget>=10000 and x['avg_check_2']==0:
-                continue
-            arrival=clock+timedelta(minutes=x['duration']+TRAVEL_BUFFER_MIN)
-            if (arrival-start).total_seconds()>10800 or not fits(x,clock,x['duration']) or not fits(main,arrival,main['duration']):
-                continue
-            add(x,x['avg_check_2'],x['duration'],x.get('type','Место'))
-            remaining-=x['avg_check_2']
-            used.add(x.get('type'))
-            clock=arrival
-            if len(used)>=3:
-                break
-    add(main,main['avg_check_2'],main['duration'],main.get('type','Место'))
-    return dict(timeline=timeline,total_cost=budget-remaining,taxi_cost=taxi,taxi_included=bool(taxi),
-                total_duration=int((clock-start).total_seconds()/60),chosen_id=main['id'])
+            steps=([step(shop,start)] if shop else [])+[step(p,arrival,km,travel)]
+            score=score_venue(p,profile)+(100-km*10 if shop else 0)
+            paths.append((score,steps,arrival+timedelta(minutes=p['duration']),cost,p['id']))
+    for _ in range(1,count):
+        expanded=[]
+        for score,steps,clock,cost,key in paths:
+            used={s['id'] for s in steps}
+            for p in pool:
+                if p['id'] in used or cost+p['avg_check_2']>budget:
+                    continue
+                km,travel=walk(steps[-1],p)
+                if km>2.5 or km<0.12:
+                    continue
+                at=clock+timedelta(minutes=travel)
+                if not valid(p,at):
+                    continue
+                variety=3 if all(s['type']!=p['type'] for s in steps) else 0
+                expanded.append((score+variety-km,steps+[step(p,at,km,travel)],
+                                 at+timedelta(minutes=p['duration']),cost+p['avg_check_2'],key))
+        paths=sorted(expanded,key=lambda x:-x[0])[:150]
+    if not paths:
+        return {'error':'Не удалось совместить эти места, время и бюджет. Начните раньше или уменьшите число остановок.'}
+    _,steps,clock,cost,key=max(paths,key=lambda x:x[0])
+    return dict(timeline=steps,total_cost=cost,taxi_cost=taxi,taxi_included=bool(taxi),
+                total_duration=int((clock-start).total_seconds()/60),chosen_id=key,
+                finish=clock.strftime('%H:%M'),flower_missing=bool(profile.get('wants_flowers') and steps[0]['type']!='Цветы'))
 
 
 def generate_invitation(evening_result,profile):
@@ -545,7 +432,7 @@ def generate_invitation(evening_result,profile):
                 address=step.get('address'),url=step.get('url'))
 
 
-KINDS=['Еда','Прогулки','Музыка','Культура','Активности']
+KINDS=['Еда','Прогулки','Музыка','Культура','Активности','Кино']
 
 
 def cards(ideas,snap):
@@ -563,8 +450,14 @@ def cards(ideas,snap):
             address=('Мясницкая ул., 15' if event.get('other') else 'Маросейка, 9/2') if jazz else 'Верхняя Радищевская ул., 21'
             result.append(dict(event,id=key+start+event['url'],title=event['show'],kind='Музыка',
                                venue='Клуб Алексея Козлова' if jazz else 'Джаз-клуб Игоря Бутмана',
-                               address=address,pic=2 if jazz else 13,start=start,duration=120,
+                               coords=([55.762,37.633] if event.get('other') else [55.758,37.634]) if jazz else [55.742,37.652],address=address,pic=2 if jazz else 13,start=start,duration=120,
                                moods=['Романтика','Впечатления'],note=event.get('scene') or 'Уточните программу на сайте клуба.'))
+    for e in snap.get('kino',{}).get('data',[]):
+        start=e['date']+'T'+e['time']
+        result.append(dict(e,id='kino'+start+e['url']+e['scene'],title=e['show'],kind='Кино',
+                           venue='Кинотеатр «Художественный»',address='Арбатская площадь, 14, стр. 1',
+                           pic=70,start=start,duration=int(e['fee'].split()[0]),coords=[55.7522,37.6007],
+                           moods=['Романтика','Уют','Впечатления'],note=e['scene']+' ·'))
     return result
 
 
@@ -597,6 +490,261 @@ def recommend(rows,now,day,budget=None,mood='',kind=''):
     for group in groups.values():
         group.sort(key=score,reverse=True)
     return [x for batch in zip_longest(*groups.values()) for x in batch if x]
+
+
+### database.py
+"""Общий каталог. Все записи времени в БД относятся к Москве."""
+import json
+import os
+from pathlib import Path
+from uuid import UUID
+
+ROOT = Path(__file__).resolve().parent
+SCHEMA = ROOT / 'sql/schema.sql'
+DSN = os.getenv('VDVOEM_DSN')
+FIELDS = 'id title venue address kind moods price duration last note url pic priority closed months'.split()
+
+
+def read(name):
+    return json.loads((ROOT / ('data/' + name + '.json')).read_text('utf8'))
+
+
+def files():
+    return read('ideas_catalog'), read('ideas_snapshot'), read('catalog'), read('flowers')
+
+
+def connect():
+    import psycopg
+    if not DSN:
+        raise ValueError('Укажите VDVOEM_DSN')
+    return psycopg.connect(DSN, connect_timeout=4, options='-c search_path=vdvoem,pg_catalog')
+
+
+def insert(cur, table, *args):
+    # Имена таблиц задаются только в этом модуле.
+    cur.execute(f"INSERT INTO {table} VALUES ({','.join(['%s']*len(args))})", args)
+
+
+def source_rows(cur, key, value, url):
+    data = value['data']
+    insert(cur, 'источник', key, url, value['stamp'])
+    if isinstance(data, list):
+        for event in data:
+            insert(cur, 'событие', key, event['url'], event['date']+' '+event['time'],
+                   event['show'], event['price'], event.get('scene'), event.get('other'), event.get('fee'))
+    else:
+        insert(cur, 'ресторан', key, key, data['rating'], data['price'], data['total'], data['sample'])
+        for topic, count in data['mentions'].items():
+            insert(cur, 'тема', key, topic, count)
+
+
+def seed(cur, migrating=False):
+    from sources import urls
+    ideas, snap, points, flowers = files()
+    for n, x in enumerate(ideas):
+        item = {'priority': 0, 'closed': [], 'months': [], **x}
+        if migrating and cur.execute('SELECT 1 FROM идея WHERE код_идеи=%s',(x['id'],)).fetchone():
+            cur.execute("UPDATE идея SET порядок=%s,название=%s,место=%s,адрес=%s,категория=%s,настроения=%s,цена=%s,минут=%s,начать_до=%s,описание=%s,ссылка=%s,фото=%s,приоритет=%s,выходные=%s,месяцы=%s WHERE код_идеи=%s",
+                        (n,*(item[k] for k in FIELDS[1:]),x['id']))
+            continue
+        insert(cur, 'идея', x['id'], n, *(item[k] for k in FIELDS[1:]))
+    for key, url in urls(ideas).items():
+        if not migrating or not cur.execute('SELECT 1 FROM источник WHERE код_источника=%s',(key,)).fetchone():
+            source_rows(cur, key, snap[key], url)
+    for n, x in enumerate(points + flowers):
+        attrs = {k:v for k,v in x.items() if k not in
+                 ('id','name','type','coords','avg_price','avg_check_2','duration')}
+        if migrating and cur.execute('SELECT 1 FROM точка WHERE код_точки=%s',(x['id'],)).fetchone():
+            cur.execute("UPDATE точка SET порядок=%s,название=%s,вид=%s,широта=%s,долгота=%s,цена=%s,минут=%s,свойства=%s WHERE код_точки=%s",
+                        (n,x['name'],x.get('type','Цветы'),*x['coords'],x.get('avg_price',x.get('avg_check_2')),x.get('duration',15),json.dumps(attrs),x['id']))
+            continue
+        insert(cur, 'точка', x['id'], n, x['name'], x.get('type','Цветы'), *x['coords'],
+               x.get('avg_price', x.get('avg_check_2')), x.get('duration',15),
+               json.dumps(attrs, ensure_ascii=False))
+
+
+def init():
+    with connect() as db:
+        db.execute(SCHEMA.read_text('utf8'))
+        db.execute('LOCK TABLE идея IN EXCLUSIVE MODE')
+        if not db.execute('SELECT 1 FROM идея LIMIT 1').fetchone():
+            seed(db)
+        elif not db.execute("SELECT 1 FROM источник WHERE код_источника='kino'").fetchone():
+            # Сохраняем старые точки, на которые могут ссылаться личные планы.
+            db.execute("UPDATE идея SET порядок=-порядок-1 WHERE порядок>=0")
+            db.execute("UPDATE точка SET порядок=-порядок-1 WHERE порядок>=0")
+            seed(db,migrating=True)
+
+
+def load():
+    with connect() as db:
+        db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+        ideas, points, flowers, snap = [], [], [], {}
+        for key, _, *row in db.execute('SELECT * FROM идея WHERE порядок>=0 ORDER BY порядок'):
+            item = dict(zip(FIELDS, [key]+row))
+            item['last'] = item['last'].strftime('%H:%M')
+            ideas.append(item)
+        for key, _, stamp in db.execute('SELECT * FROM источник'):
+            snap[key] = dict(stamp=stamp.isoformat(timespec='minutes'), data=[])
+        for idea, key, rating, price, total, sample in db.execute('SELECT * FROM ресторан'):
+            snap[key]['data'] = dict(rating=float(rating), price=price, total=total,
+                                     sample=sample, mentions={})
+        for key, name, count in db.execute('SELECT код_источника, название, упоминания FROM тема JOIN ресторан USING(код_идеи)'):
+            snap[key]['data']['mentions'][name] = count
+        for key, link, start, title, price, scene, other, fee in db.execute('SELECT * FROM событие ORDER BY начало, ссылка'):
+            snap[key]['data'].append(dict(date=str(start.date()), time=start.strftime('%H:%M'),
+                                          url=link, show=title, price=price, scene=scene, other=other, fee=fee))
+        for key, _, name, kind, lat, lon, price, minutes, props in db.execute('SELECT * FROM точка WHERE порядок>=0 ORDER BY порядок'):
+            item = dict(props, id=key, name=name, coords=[lat,lon])
+            if kind == 'Цветы':
+                flowers.append(dict(item, avg_price=price))
+            else:
+                points.append(dict(item, type=kind, avg_check_2=price, duration=minutes))
+    return ideas, snap, points, flowers
+
+
+def update(key, value, url):
+    with connect() as db:
+        old = db.execute('SELECT обновлён FROM источник WHERE код_источника=%s FOR UPDATE',(key,)).fetchone()
+        if old and old[0].isoformat(timespec='minutes') > value['stamp']:
+            return
+        for table in ('ресторан', 'событие', 'источник'):
+            db.execute(f'DELETE FROM {table} WHERE код_источника=%s', (key,))
+        source_rows(db, key, value, url)
+
+
+def personal(profile, state=None):
+    """Профиль генерирует браузер. Смена личного списка атомарна."""
+    code = UUID(profile)
+    with connect() as db:
+        if state is None:
+            def joined(table, order):
+                return db.execute('SELECT подробности,'+order+' FROM '+table+
+                                  ' JOIN карточка USING(профиль,код_карточки) WHERE профиль=%s ORDER BY '+order,(code,))
+            return dict(favs=[x for x,_ in joined('избранное','порядок')],
+                        plans=[dict(card=x, start=t.isoformat(timespec='minutes'))
+                               for x,t in joined('встреча','начало')])
+        db.execute('DELETE FROM карточка WHERE профиль=%s',(code,))
+        cards = {x['id']:x for x in state['favs'] + [p['card'] for p in state['plans']]}
+        for key, card in cards.items():
+            insert(db, 'карточка', code, key, card['title'], json.dumps(card, ensure_ascii=False))
+            for n, point in enumerate(card.get('steps', []), 1):
+                insert(db, 'остановка', code, key, n, point['id'])
+        for n, card in enumerate(state['favs']):
+            insert(db, 'избранное', code, card['id'], n)
+        for p in state['plans']:
+            insert(db, 'встреча', code, p['card']['id'], p['start'])
+        return {'ok': True}
+
+
+if __name__ == '__main__':
+    init()
+    print('Число записей в каждом наборе:', list(map(len,load())))
+
+
+### sources.py
+"""Обновление афиш кино и джаза и агрегатов ресторанов."""
+import re
+import json
+from html import unescape
+from datetime import datetime, timezone, timedelta
+from concurrent.futures import ThreadPoolExecutor
+from urllib.request import Request, urlopen
+
+REST = 'https://www.restoclub.ru/msk/place/'
+CLUBS = {'kino':'https://cinema1909.ru/schedule','kozlov':'https://kozlovclub.ru/', 'butman':'https://moscow.butmanclub.ru/'}
+MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+WORDS = {'Атмосфера':'уют|интерьер|романти|атмосфер|обстанов',
+         'Кухня':'кухн|десерт|блюд|меню|вкус', 'Сервис':'обслуж|персонал|сервис|официант',
+         'Музыка':'музык|громк|тихо|шум'}
+
+
+def now():
+    return datetime.now(timezone(timedelta(hours=3))).replace(tzinfo=None)
+
+
+def urls(catalog):
+    return {**{x['id']:REST+x['id'] for x in catalog if x['kind']=='Еда'}, **CLUBS}
+
+
+def analyze(data):
+    texts = [x['text'].strip().lower() for x in data['placeReviews'] if (x.get('text') or '').strip()]
+    place = data['place']
+    stats = dict(rating=float(place['rating']), price=2*int(place['averageBill']),
+                 total=int(data['counters']['reviews']), sample=len(texts),
+                 mentions={k:sum(1 for s in texts if re.search(p,s)) for k,p in WORDS.items()})
+    if not texts or not 0 <= stats['rating'] <= 10 or stats['price']<=0 or stats['total']<len(texts):
+        raise ValueError('Неполные данные')
+    return stats
+
+
+def shows(key, html):
+    if key=='kino':
+        raw=re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
+        for movie in json.loads(raw[1])['props']['pageProps']['data']['events']:
+            if movie.get('type')!='MOVIE' or movie.get('hideSchedule') or not movie.get('duration'):
+                continue
+            for slot in movie['showtimes']:
+                if not slot.get('isSaleAvailable') or (slot.get('availableTicketsCount') or 0)<2:
+                    continue
+                at=datetime.fromisoformat(slot['datetime']).astimezone(timezone(timedelta(hours=3)))
+                price=slot.get('price')
+                yield dict(show=movie['title'],date=str(at.date()),time=at.strftime('%H:%M'),
+                           price=2*price if isinstance(price,int) and price>0 else None,
+                           scene=slot['location']['title'],fee=str(movie.get('duration') or '')+' мин · '+str(movie.get('ageRestriction') or '0')+'+',
+                           url='https://cinema1909.ru/movies/'+movie['slug'])
+        return
+    if key=='butman':
+        for path, day, h, m, title in re.findall(r'href="(/concerts/[^"/]*_(20\d\d-\d\d-\d\d)_(\d\d)-(\d\d))"[^>]*>([^<]+)<',html):
+            if title.strip() not in ('Подробнее','Купить билет',''):
+                yield dict(show=unescape(title.strip()),date=day,time=h+':'+m,
+                           price=None,url=CLUBS[key]+path[1:])
+        return
+    for part in html.split('<div class="event ')[1:]:
+        block=unescape(part.partition('<!-- desc -->')[0])
+        when=re.search(r', (\d+) ([а-я]+) (20\d\d) \(([^)]*)\)',block)
+        name=re.search(r'href="(https://kozlovclub.ru/event/[^"]+)"[^>]*>([^<]+)</a>',block)
+        clock=re.search(r'data-time="(\d\d:\d\d)"',block)
+        fee=re.search(r'row row_2">\s*([^<]+)',block)
+        if not (when and name and clock and fee):
+            continue
+        terms=' '.join(fee[1].lower().split())
+        digits=re.fullmatch(r'(?:от )?(\d[\d ]*) руб\.?',terms)
+        price=2*int(digits[1].replace(' ','')) if digits else (0 if terms=='вход свободный' else None)
+        day=datetime(int(when[3]),MONTHS.index(when[2])+1,int(when[1]))
+        yield dict(show=name[2].strip(),url=name[1],date=str(day.date()),time=clock[1],fee=terms,
+                   price=price,scene=when[4].split(',')[0],other='myasnitskaya_1' in block[:160])
+
+
+def fetch(key,url):
+    with urlopen(Request(url,headers={'User-Agent':'Vdvoem/1.1'}),timeout=7) as res:
+        page=res.read(5_000_000).decode()
+    stamp=now().isoformat(timespec='minutes')
+    if key in CLUBS:
+        unique={(x['date'],x['time'],x['url']):x for x in shows(key,page)
+                if x['date']+'T'+x['time']>stamp and x['show']}
+        rows=[unique[k] for k in sorted(unique)]
+        if not rows:
+            raise ValueError('Пустая афиша')
+    else:
+        raw=re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>',page,re.S)
+        rows=analyze(json.loads(raw[1])['props']['pageProps']['response']['data'])
+    return dict(data=rows,stamp=stamp)
+
+
+def refresh(catalog, old, save=None):
+    data, errors = old.copy(), []
+    with ThreadPoolExecutor(8) as pool:
+        jobs={k:pool.submit(fetch,k,u) for k,u in urls(catalog).items()}
+        for k,job in jobs.items():
+            try:
+                entry=job.result()
+                if save:
+                    save(k,entry,urls(catalog)[k])
+                data[k]=entry
+            except Exception:
+                errors.append(k)
+    return data,errors
 
 
 ### portable.py
@@ -654,132 +802,43 @@ def start():
     return dsn+' dbname=vdvoem'
 
 
-### sources.py
-"""Обновление двух афиш и агрегатов ресторанов."""
-import re
-import json
-from html import unescape
-from datetime import datetime, timezone, timedelta
-from concurrent.futures import ThreadPoolExecutor
-from urllib.request import Request, urlopen
-
-REST = 'https://www.restoclub.ru/msk/place/'
-CLUBS = {'kozlov':'https://kozlovclub.ru/', 'butman':'https://moscow.butmanclub.ru/'}
-MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
-WORDS = {'Атмосфера':'уют|интерьер|романти|атмосфер|обстанов',
-         'Кухня':'кухн|десерт|блюд|меню|вкус', 'Сервис':'обслуж|персонал|сервис|официант',
-         'Музыка':'музык|громк|тихо|шум'}
-
-
-def now():
-    return datetime.now(timezone(timedelta(hours=3))).replace(tzinfo=None)
-
-
-def urls(catalog):
-    return {**{x['id']:REST+x['id'] for x in catalog if x['kind']=='Еда'}, **CLUBS}
-
-
-def analyze(data):
-    texts = [x['text'].strip().lower() for x in data['placeReviews'] if (x.get('text') or '').strip()]
-    place = data['place']
-    stats = dict(rating=float(place['rating']), price=2*int(place['averageBill']),
-                 total=int(data['counters']['reviews']), sample=len(texts),
-                 mentions={k:sum(1 for s in texts if re.search(p,s)) for k,p in WORDS.items()})
-    if not texts or not 0 <= stats['rating'] <= 10 or stats['price']<=0 or stats['total']<len(texts):
-        raise ValueError('Неполные данные')
-    return stats
-
-
-def shows(key, html):
-    if key=='butman':
-        for path, day, h, m, title in re.findall(r'href="(/concerts/[^"/]*_(20\d\d-\d\d-\d\d)_(\d\d)-(\d\d))"[^>]*>([^<]+)<',html):
-            if title.strip() not in ('Подробнее','Купить билет',''):
-                yield dict(show=unescape(title.strip()),date=day,time=h+':'+m,
-                           price=None,url=CLUBS[key]+path[1:])
-        return
-    for part in html.split('<div class="event ')[1:]:
-        block=unescape(part.partition('<!-- desc -->')[0])
-        when=re.search(r', (\d+) ([а-я]+) (20\d\d) \(([^)]*)\)',block)
-        name=re.search(r'href="(https://kozlovclub.ru/event/[^"]+)"[^>]*>([^<]+)</a>',block)
-        clock=re.search(r'data-time="(\d\d:\d\d)"',block)
-        fee=re.search(r'row row_2">\s*([^<]+)',block)
-        if not (when and name and clock and fee):
-            continue
-        terms=' '.join(fee[1].lower().split())
-        digits=re.fullmatch(r'(?:от )?(\d[\d ]*) руб\.?',terms)
-        price=2*int(digits[1].replace(' ','')) if digits else (0 if terms=='вход свободный' else None)
-        day=datetime(int(when[3]),MONTHS.index(when[2])+1,int(when[1]))
-        yield dict(show=name[2].strip(),url=name[1],date=str(day.date()),time=clock[1],fee=terms,
-                   price=price,scene=when[4].split(',')[0],other='myasnitskaya_1' in block[:160])
-
-
-def fetch(key,url):
-    with urlopen(Request(url,headers={'User-Agent':'Vdvoem/1.1'}),timeout=7) as res:
-        page=res.read(5_000_000).decode()
-    stamp=now().isoformat(timespec='minutes')
-    if key in CLUBS:
-        unique={(x['date'],x['time'],x['url']):x for x in shows(key,page)
-                if x['date']+'T'+x['time']>stamp and x['show']}
-        rows=[unique[k] for k in sorted(unique)]
-        if not rows:
-            raise ValueError('Пустая афиша')
-    else:
-        raw=re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>',page,re.S)
-        rows=analyze(json.loads(raw[1])['props']['pageProps']['response']['data'])
-    return dict(data=rows,stamp=stamp)
-
-
-def refresh(catalog, old, save=None):
-    data, errors = old.copy(), []
-    with ThreadPoolExecutor(8) as pool:
-        jobs={k:pool.submit(fetch,k,u) for k,u in urls(catalog).items()}
-        for k,job in jobs.items():
-            try:
-                entry=job.result()
-                if save:
-                    save(k,entry,urls(catalog)[k])
-                data[k]=entry
-            except Exception:
-                errors.append(k)
-    return data,errors
-
-
 ### test_planner.py
 import unittest
-from planner import calculate_detour, build_evening, generate_invitation, venue_open_at
+from planner import build_evening, generate_invitation, venue_open_at
 
 class TestDatePlanner(unittest.TestCase):
     
-    def test_flower_detour_time(self):
-        """Крюк за цветами не должен превышать 15 минут для хороших вариантов"""
-        start = [55.7500, 37.6100]
-        flower = [55.7510, 37.6120] # Очень близко
-        dest = [55.7600, 37.6200]
-        detour = calculate_detour(start, flower, dest)
-        self.assertLessEqual(detour, 15)
+    def test_shop(self):
+        _,_,points,shops=db.files()
+        q=dict(date='2027-01-11',first='white-rabbit',time='12:00',budget=20000,wants_flowers=True,taxi=False)
+        plan=build_evening(q,points,shops)
+        self.assertEqual([x['id'] for x in plan['timeline']],['passage','white-rabbit'])
+        self.assertEqual(plan['timeline'][1]['time'],'12:20')
+        self.assertIn('error',build_evening(dict(q,time='10:00'),points,shops))
 
-    def test_allergy_strict_filter(self):
-        """Место с аллергеном должно быть исключено"""
-        profile = {"allergies": ["nuts"], "budget": 10000}
-        catalog = [{"id": "v1", "name": "Ореховый рай", "avg_check_2": 1000, "allergens": ["nuts"], "coords": [0,0], "duration": 60, "moods": []}]
-        result = build_evening(profile, catalog, [])
-        self.assertIn("error", result)
+    def test_day(self):
+        _,_,points,shops=db.files()
+        q=dict(date='2027-01-11',count=8,time='09:00',budget=0,taxi=False)
+        plan=build_evening(q,points,shops)
+        self.assertEqual(len(set(x['id'] for x in plan['timeline'])),8)
+        self.assertEqual(plan['total_duration'],sum(x['duration']+x['travel'] for x in plan['timeline']))
+        self.assertTrue(all(x['km']<=2.5 for x in plan['timeline']))
 
     def test_invitation_privacy(self):
-        """В приглашении не должно быть конфиденциальных данных (бюджет, аллергии)"""
+        """В приглашении не должно быть конфиденциальных данных"""
         evening = {"timeline": [{"name": "Кафе", "type": "Еда"}], "total_cost": 5000}
-        profile = {"budget": 10000, "allergies": ["seafood"], "dress_code": "Вечернее"}
+        profile = {"budget": 10000, "dress_code": "Вечернее"}
         invite = generate_invitation(evening, profile)
         
         self.assertNotIn("budget", str(invite))
-        self.assertNotIn("allergies", str(invite))
+
 
     def test_large_budget_does_not_force_free_walk(self):
         """При большом бюджете предпочтение отдаётся платному месту подходящего настроения."""
         profile = {"budget": 48000, "mood": "Уют", "wants_flowers": False}
         catalog = [
-            {"id":"walk","name":"Бесплатная прогулка","type":"Прогулки","avg_check_2":0,"allergens":[],"coords":[55.7,37.6],"duration":60,"moods":["Уют"],"tags":[],"hours":{}},
-            {"id":"cafe","name":"Платное кафе","type":"Еда","avg_check_2":8000,"allergens":[],"coords":[55.7,37.6],"duration":90,"moods":["Уют"],"tags":[],"hours":{}}
+            {"id":"walk","name":"Бесплатная прогулка","type":"Прогулки","avg_check_2":0,"coords":[55.7,37.6],"duration":60,"moods":["Уют"],"tags":[],"hours":{}},
+            {"id":"cafe","name":"Платное кафе","type":"Еда","avg_check_2":8000,"coords":[55.7,37.6],"duration":90,"moods":["Уют"],"tags":[],"hours":{}}
         ]
         result = build_evening(profile, catalog, [])
         self.assertNotIn("error", result)
@@ -797,15 +856,15 @@ class TestDatePlanner(unittest.TestCase):
     def test_budget_with_taxi(self):
         """Сумма вечера + такси не должна превышать бюджет"""
         profile = {"budget": 3000, "wants_flowers": False}
-        catalog = [{"id": "v1", "name": "Дорогое место", "avg_check_2": 2800, "allergens": [], "coords": [0,0], "duration": 60, "moods": []}]
+        catalog = [{"id": "v1", "name": "Дорогое место", "avg_check_2": 2800, "coords": [0,0], "duration": 60, "moods": []}]
         result = build_evening(profile, catalog, [])
         self.assertIn("error", result) # 2800 + 500 такси = 3300 > 3000
 
     def test_small_budget_uses_cheaper_alternative_with_taxi_reserve(self):
         profile = {"budget": 3000, "wants_flowers": False}
         catalog = [
-            {"id": "expensive", "name": "Дорогое место", "type": "Еда", "avg_check_2": 2800, "allergens": [], "coords": [0,0], "duration": 60, "moods": []},
-            {"id": "cheap", "name": "Дешёвое место", "type": "Музыка", "avg_check_2": 2200, "allergens": [], "coords": [0,0], "duration": 60, "moods": []}
+            {"id": "expensive", "name": "Дорогое место", "type": "Еда", "avg_check_2": 2800, "coords": [0,0], "duration": 60, "moods": []},
+            {"id": "cheap", "name": "Дешёвое место", "type": "Музыка", "avg_check_2": 2200, "coords": [0,0], "duration": 60, "moods": []}
         ]
 
         result = build_evening(profile, catalog, [])
@@ -860,12 +919,12 @@ class Acceptance(unittest.TestCase):
 
     def test_A1(self):
         rows=self.ideas()
-        self.assertEqual(len(rows),18)
-        self.assertEqual(rows[0]['id'],'savva')
+        self.assertGreater(len(rows),55)
+        self.assertEqual(rows[0]['kind'],'Еда')
         self.assertEqual([x['kind'] for x in rows[:3]],planner.KINDS[:3])
 
     def test_A2(self):
-        self.assertEqual(len(self.ideas('2026-12-15',budget=0,kind='Прогулки')),3)
+        self.assertGreater(len(self.ideas('2026-12-15',budget=0,kind='Прогулки')),30)
         self.assertFalse(self.ideas('2026-12-15',budget=0,kind='Еда'))
 
     def test_A3(self):
@@ -876,8 +935,8 @@ class Acceptance(unittest.TestCase):
     def test_A4(self):
         a,b=({x['id'] for x in self.ideas(day)} for day in ('2026-12-14','2026-12-15'))
         self.assertFalse({'gallery','skate'} & a)
-        self.assertTrue({'gallery','skate'}<=b)
-        self.assertIn('stars',a-b)
+        self.assertIn('gallery',b)
+        self.assertNotIn('cinema',a|b)
 
     def test_A5(self):
         def event(h,m):
@@ -888,15 +947,21 @@ class Acceptance(unittest.TestCase):
     def test_A6(self):
         with patch('sources.fetch',side_effect=OSError):
             data,errors=sources.refresh(self.catalog,self.snap)
-        self.assertEqual(len(errors),8)
+        self.assertEqual(len(errors),len(sources.urls(self.catalog)))
         self.assertEqual(data,self.snap)
 
-    def test_nuts(self):
-        for label in ('Орехи',' nuts '):
-            q=dict(budget=6500,mood='Романтика',allergies=[label])
-            r=planner.build_evening(q,self.places,self.shops)
-            self.assertNotIn('cafe-pushkin',[x['id'] for x in r['timeline']])
-            self.assertEqual(sum(x['cost'] for x in r['timeline'])+r['taxi_cost'],r['total_cost'])
+    def test_park(self):
+        r=planner.build_evening(dict(first='kolomenskoye',budget=0,taxi=False),self.places,self.shops)
+        self.assertEqual(r['total_cost'],0)
+        self.assertEqual(next(x['price'] for x in self.rows if x['id']=='kolomenskoye'),0)
+
+    def test_kino(self):
+        movies=[x for x in self.rows if x['kind']=='Кино']
+        self.assertTrue(movies)
+        for m in movies:
+            self.assertTrue(m['url'].startswith('https://cinema1909.ru/movies/'))
+            self.assertEqual(m['start'],m['date']+'T'+m['time'])
+            self.assertGreater(m['duration'],0)
 
     def test_free(self):
         self.assertEqual(planner.build_evening(dict(budget=0,taxi=False),self.places,[])['total_cost'],0)

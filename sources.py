@@ -1,4 +1,4 @@
-"""Обновление двух афиш и агрегатов ресторанов."""
+"""Обновление афиш кино и джаза и агрегатов ресторанов."""
 import re
 import json
 from html import unescape
@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 
 REST = 'https://www.restoclub.ru/msk/place/'
-CLUBS = {'kozlov':'https://kozlovclub.ru/', 'butman':'https://moscow.butmanclub.ru/'}
+CLUBS = {'kino':'https://cinema1909.ru/schedule','kozlov':'https://kozlovclub.ru/', 'butman':'https://moscow.butmanclub.ru/'}
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 WORDS = {'Атмосфера':'уют|интерьер|романти|атмосфер|обстанов',
          'Кухня':'кухн|десерт|блюд|меню|вкус', 'Сервис':'обслуж|персонал|сервис|официант',
@@ -34,6 +34,21 @@ def analyze(data):
 
 
 def shows(key, html):
+    if key=='kino':
+        raw=re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
+        for movie in json.loads(raw[1])['props']['pageProps']['data']['events']:
+            if movie.get('type')!='MOVIE' or movie.get('hideSchedule') or not movie.get('duration'):
+                continue
+            for slot in movie['showtimes']:
+                if not slot.get('isSaleAvailable') or (slot.get('availableTicketsCount') or 0)<2:
+                    continue
+                at=datetime.fromisoformat(slot['datetime']).astimezone(timezone(timedelta(hours=3)))
+                price=slot.get('price')
+                yield dict(show=movie['title'],date=str(at.date()),time=at.strftime('%H:%M'),
+                           price=2*price if isinstance(price,int) and price>0 else None,
+                           scene=slot['location']['title'],fee=str(movie.get('duration') or '')+' мин · '+str(movie.get('ageRestriction') or '0')+'+',
+                           url='https://cinema1909.ru/movies/'+movie['slug'])
+        return
     if key=='butman':
         for path, day, h, m, title in re.findall(r'href="(/concerts/[^"/]*_(20\d\d-\d\d-\d\d)_(\d\d)-(\d\d))"[^>]*>([^<]+)<',html):
             if title.strip() not in ('Подробнее','Купить билет',''):

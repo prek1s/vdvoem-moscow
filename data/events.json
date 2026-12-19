@@ -1,240 +1,3361 @@
 {
-  "snapshot_date": "2026-12-18",
-  "source_note": "Снимок афиши, переданный пользователем. Перед покупкой сверить дату и наличие билетов на официальном сайте площадки.",
   "events": [
     {
-      "venue": "МХТ им. А. П. Чехова",
-      "title": "Самоубийца. Комедия.",
-      "date": "2026-12-18",
-      "time": "19:00",
-      "price": "1500–8000 ₽",
-      "url": "https://mxat.ru/afisha",
-      "address": "Камергерский пер., 3"
-    },
-    {
-      "venue": "МХТ им. А. П. Чехова",
-      "title": "Кабала святош",
+      "show": "Увидеть все",
       "date": "2026-12-19",
-      "time": "19:00",
-      "price": "1500–8000 ₽",
-      "url": "https://mxat.ru/afisha",
-      "address": "Камергерский пер., 3"
+      "time": "14:45",
+      "price": 2900,
+      "scene": "Малый зал (Зал 2)",
+      "fee": "174 мин · 18+",
+      "url": "https://cinema1909.ru/movies/uvidet-vse"
     },
     {
-      "venue": "МХТ им. А. П. Чехова",
-      "title": "Кабала святош",
+      "show": "Увидеть все",
+      "date": "2026-12-19",
+      "time": "18:35",
+      "price": 2900,
+      "scene": "Большой зал",
+      "fee": "174 мин · 18+",
+      "url": "https://cinema1909.ru/movies/uvidet-vse"
+    },
+    {
+      "show": "Увидеть все",
+      "date": "2026-12-19",
+      "time": "21:10",
+      "price": 22000,
+      "scene": "Камерный зал",
+      "fee": "174 мин · 18+",
+      "url": "https://cinema1909.ru/movies/uvidet-vse"
+    },
+    {
+      "show": "Дневник Бриджит Джонс",
+      "date": "2026-12-19",
+      "time": "12:30",
+      "price": 2900,
+      "scene": "Малый зал (Зал 2)",
+      "fee": "97 мин · 18+",
+      "url": "https://cinema1909.ru/movies/dnevnik-bridzhit-dzhons"
+    },
+    {
+      "show": "Дневник Бриджит Джонс",
+      "date": "2026-12-19",
+      "time": "13:15",
+      "price": 16000,
+      "scene": "Камерный зал",
+      "fee": "97 мин · 18+",
+      "url": "https://cinema1909.ru/movies/dnevnik-bridzhit-dzhons"
+    },
+    {
+      "show": "Дневник Бриджит Джонс",
+      "date": "2026-12-19",
+      "time": "16:20",
+      "price": 2900,
+      "scene": "Большой зал",
+      "fee": "97 мин · 18+",
+      "url": "https://cinema1909.ru/movies/dnevnik-bridzhit-dzhons"
+    },
+    {
+      "show": "Дневник Бриджит Джонс",
+      "date": "2026-12-19",
+      "time": "22:10",
+      "price": 1700,
+      "scene": "Большой зал",
+      "fee": "97 мин · 18+",
+      "url": "https://cinema1909.ru/movies/dnevnik-bridzhit-dzhons"
+    },
+    {
+      "show": "Чернила",
+      "date": "2026-12-19",
+      "time": "18:35",
+      "price": 22000,
+      "scene": "Камерный зал",
+      "fee": "120 мин · 18+",
+      "url": "https://cinema1909.ru/movies/chernila"
+    },
+    {
+      "show": "Чернила",
+      "date": "2026-12-19",
+      "time": "19:20",
+      "price": 2900,
+      "scene": "Малый зал (Зал 3)",
+      "fee": "120 мин · 18+",
+      "url": "https://cinema1909.ru/movies/chernila"
+    },
+    {
+      "show": "Чернила",
+      "date": "2026-12-19",
+      "time": "21:30",
+      "price": 1700,
+      "scene": "Малый зал (Зал 2)",
+      "fee": "120 мин · 18+",
+      "url": "https://cinema1909.ru/movies/chernila"
+    },
+    {
+      "show": "Сумерки. Сага. Рассвет: Часть 1",
+      "date": "2026-12-19",
+      "time": "22:00",
+      "price": 1700,
+      "scene": "Малый зал (Зал 3)",
+      "fee": "117 мин · 18+",
+      "url": "https://cinema1909.ru/movies/sumerki-saga-rassvet-chast-1"
+    },
+    {
+      "show": "Бассейн",
+      "date": "2026-12-19",
+      "time": "10:40",
+      "price": 1780,
+      "scene": "Малый зал (Зал 3)",
+      "fee": "124 мин · 16+",
+      "url": "https://cinema1909.ru/movies/bassejn"
+    },
+    {
+      "show": "Лиля",
+      "date": "2026-12-19",
+      "time": "10:00",
+      "price": 1300,
+      "scene": "Большой зал",
+      "fee": "146 мин · 18+",
+      "url": "https://cinema1909.ru/movies/lilya"
+    },
+    {
+      "show": "Лиля",
+      "date": "2026-12-19",
+      "time": "13:10",
+      "price": 1900,
+      "scene": "Большой зал",
+      "fee": "146 мин · 18+",
+      "url": "https://cinema1909.ru/movies/lilya"
+    },
+    {
+      "show": "Лиля",
+      "date": "2026-12-19",
+      "time": "15:30",
+      "price": 16000,
+      "scene": "Камерный зал",
+      "fee": "146 мин · 18+",
+      "url": "https://cinema1909.ru/movies/lilya"
+    },
+    {
+      "show": "Лиля",
+      "date": "2026-12-19",
+      "time": "16:10",
+      "price": 2900,
+      "scene": "Малый зал (Зал 3)",
+      "fee": "146 мин · 18+",
+      "url": "https://cinema1909.ru/movies/lilya"
+    },
+    {
+      "show": "Лиля",
+      "date": "2026-12-19",
+      "time": "18:20",
+      "price": 2900,
+      "scene": "Малый зал (Зал 2)",
+      "fee": "146 мин · 18+",
+      "url": "https://cinema1909.ru/movies/lilya"
+    },
+    {
+      "show": "Унесенные призраками",
+      "date": "2026-12-19",
+      "time": "13:30",
+      "price": 2900,
+      "scene": "Малый зал (Зал 3)",
+      "fee": "125 мин · 12+",
+      "url": "https://cinema1909.ru/movies/unesyonnie-prizrakami"
+    },
+    {
+      "show": "Зима в Простоквашино",
+      "date": "2026-12-19",
+      "time": "10:10",
+      "price": 1780,
+      "scene": "Малый зал (Зал 2)",
+      "fee": "90 мин · 6+",
+      "url": "https://cinema1909.ru/movies/zima-v-prostokvashino"
+    },
+    {
+      "show": "Зима в Простоквашино",
+      "date": "2026-12-19",
+      "time": "11:00",
+      "price": 12000,
+      "scene": "Камерный зал",
+      "fee": "90 мин · 6+",
+      "url": "https://cinema1909.ru/movies/zima-v-prostokvashino"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/saturday-jazz-brunch-250/",
+      "show": "SATURDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moscow-ragtime-band-261/",
+      "show": "MOSCOW RAGTIME BAND",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-19",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/kvintet-viktorii-krivozubovoj-na-paru-slov-40/",
+      "show": "КВИНТЕТ ВИКТОРИИ КРИВОЗУБОВОЙ «НА ПАРУ СЛОВ»",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/svetlana-zhavoronkova-secret-atelier-21/",
+      "show": "СВЕТЛАНА ЖАВОРОНКОВА & SECRET ATELIER",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-19",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/algorithm-kamerun-rossiya-10/",
+      "show": "ALGORITHM (КАМЕРУН/РОССИЯ)",
+      "price": 4000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-19",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/pavel-ershov-i-kvartet-dmitriya-kupcova-swing-gypsy-193/",
+      "show": "SWING & GYPSY",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/saturday-night-mishuris-blyuz-bend-4/",
+      "show": "SATURDAY NIGHT: МИШУРИС БЛЮЗ БЭНД",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-19",
+      "time": "23:59",
+      "url": "https://kozlovclub.ru/event/sergej-voronov-the-crossroadz-6/",
+      "show": "СЕРГЕЙ ВОРОНОВ & THE CROSSROADZ",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
       "date": "2026-12-20",
-      "time": "19:00",
-      "price": "1500–8000 ₽",
-      "url": "https://mxat.ru/afisha",
-      "address": "Камергерский пер., 3"
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/sunday-jazz-brunch-253/",
+      "show": "SUNDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
     },
     {
-      "venue": "МХТ им. А. П. Чехова",
-      "title": "Кабала святош",
+      "date": "2026-12-20",
+      "time": "17:00",
+      "url": "https://kozlovclub.ru/event/acoustic-jam-session-346/",
+      "show": "ACOUSTIC JAM SESSION",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/spokanki-9/",
+      "show": "SPOKANKI",
+      "price": 7000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-20",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kapella-retro/",
+      "show": "КАПЕЛЛА РЕТРО",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-20",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/downtownbeat-jam-285/",
+      "show": "DOWNTOWNBEAT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/sofi-gerte/",
+      "show": "СОФИ ГЕРТЬЕ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
       "date": "2026-12-21",
-      "time": "19:00",
-      "price": "1500–8000 ₽",
-      "url": "https://mxat.ru/afisha",
-      "address": "Камергерский пер., 3"
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/olga-olejnikova-sunny-side-singers-8/",
+      "show": "ОЛЬГА ОЛЕЙНИКОВА & SUNNY SIDE SINGERS",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
     },
     {
-      "venue": "МХТ им. А. П. Чехова",
-      "title": "Гамлет",
+      "date": "2026-12-21",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/lisa-lyanga-keniya-2/",
+      "show": "LISA LYANGA (КЕНИЯ)",
+      "price": 4000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-21",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/trane-zen-art-topot-arkestra-2/",
+      "show": "TRANE ZEN ART: ТОПОТ АРКЕСТРА",
+      "price": 0,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-21",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cantaloop-jam-222/",
+      "show": "CANTALOOP JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
       "date": "2026-12-22",
-      "time": "19:00",
-      "price": "1500–8000 ₽",
-      "url": "https://mxat.ru/afisha",
-      "address": "Камергерский пер., 3"
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/trio-marii-aksyonovoj-5/",
+      "show": "ТРИО МАРИИ АКСЁНОВОЙ",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
     },
     {
-      "venue": "МХТ им. А. П. Чехова",
-      "title": "Чайка",
+      "date": "2026-12-22",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anna-koroleva-i-collegium-musicum-aleksandra-barklyanskogo/",
+      "show": "АННА КОРОЛЕВА И «COLLEGIUM MUSICUM» АЛЕКСАНДРА БАРКЛЯНСКОГО",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-22",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvartet-mari-surovcevoj-22/",
+      "show": "КВАРТЕТ МАРЬИ СУРОВЦЕВОЙ",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-22",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/ani-minasi-i-anastasiya-donna/",
+      "show": "ÁNI MINASI И АНАСТАСИЯ ДОННА",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-22",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/zharkij-vtornik-nyc-vibe-night-jam-10/",
+      "show": "«ЖАРКИЙ ВТОРНИК»: NYC VIBE NIGHT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
       "date": "2026-12-23",
-      "time": "19:00",
-      "price": "1500–8000 ₽",
-      "url": "https://mxat.ru/afisha",
-      "address": "Камергерский пер., 3"
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anton-zaletaev-i-lyotnyj-sezon-36/",
+      "show": "АНТОН ЗАЛЕТАЕВ И «ЛЁТНЫЙ СЕЗОН»",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
     },
     {
-      "venue": "МХТ им. А. П. Чехова",
-      "title": "Жил. Был. Дом.",
+      "date": "2026-12-23",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/dmitrij-kazachkov-8/",
+      "show": "ДМИТРИЙ КАЗАЧКОВ",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/mila-svarovskaya-4/",
+      "show": "МИЛА СВАРОВСКАЯ",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/eka-novogodnij-dzhaz/",
+      "show": "ЭКА",
+      "price": 2400,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/uragannyj-dzhem-pavla-timofeeva-393/",
+      "show": "«УРАГАННЫЙ ДЖЕМ» ПАВЛА ТИМОФЕЕВА",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-24",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/eleron-band-4/",
+      "show": "ELERON BAND",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/ilugdin-trio-82/",
+      "show": "ИЛУГДИН ТРИО",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/grassmejster-2/",
+      "show": "ГРАССМЕЙСТЕР",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/kvintet-maksima-durova-37/",
+      "show": "КВИНТЕТ МАКСИМА ДУРОВА",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/bolshoj-dzhazovyj-dzhem-99/",
+      "show": "БОЛЬШОЙ ДЖАЗОВЫЙ ДЖЕМ",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-25",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/hello-satchmo-17/",
+      "show": "HELLO, SATCHMO!",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-25",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/telliodora-andrej-maruxin-48/",
+      "show": "TELLIODORA & АНДРЕЙ МАРУХИН",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-25",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anna-koroleva-i-arsenal-alekseya-kozlova-123/",
+      "show": "АННА КОРОЛЕВА И «АРСЕНАЛ» АЛЕКСЕЯ КОЗЛОВА",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-25",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/jointrip-kuba-rossiya-14/",
+      "show": "JOINTRIP (КУБА/РОССИЯ)",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-25",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-swing-313/",
+      "show": "FRIDAY SWING",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-25",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-night-carlos-hechavarria-kuba-jazz-park/",
+      "show": "FRIDAY NIGHT: CARLOS HECHAVARRIA (КУБА) & JAZZ PARK",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-26",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/christmas-jazz-brunch-2/",
+      "show": "CHRISTMAS JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-26",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moscow-ragtime-band-262/",
+      "show": "MOSCOW RAGTIME BAND",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-26",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/marina-shakleina-shabadobo-jazz-band-10/",
+      "show": "МАРИНА ШАКЛЕИНА & SHABADOBO JAZZ BAND",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-26",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/ekaterina-gotlib-i-kvartet-maksa-dorbeko-2/",
+      "show": "ЕКАТЕРИНА ГОТЛИБ И КВАРТЕТ МАКСА ДОРБЕКО",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-26",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/merry-christmas-satchmo/",
+      "show": "MERRY CHRISTMAS, SATCHMO!",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-26",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/afro-dite-yamajka-rossiya-36/",
+      "show": "AFRO-DITE (ЯМАЙКА/РОССИЯ)",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-26",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/pavel-ershov-i-kvartet-dmitriya-kupcova-swing-gypsy-194/",
+      "show": "SWING & GYPSY",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-26",
+      "time": "23:59",
+      "url": "https://kozlovclub.ru/event/vadim-ivashhenko-the-boneshakers-tribyut-chaku-berri-2/",
+      "show": "ВАДИМ ИВАЩЕНКО & THE BONESHAKERS",
+      "price": 2000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-27",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-31/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-27",
+      "time": "15:00",
+      "url": "https://kozlovclub.ru/event/andrej-vinogradov-86/",
+      "show": "АНДРЕЙ ВИНОГРАДОВ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-27",
+      "time": "17:00",
+      "url": "https://kozlovclub.ru/event/acoustic-jam-session-347/",
+      "show": "ACOUSTIC JAM SESSION",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 2 000 руб."
+    },
+    {
+      "date": "2026-12-27",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/narek-7/",
+      "show": "NAREK",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-27",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/jazz-dance-orchestra-49/",
+      "show": "JAZZ DANCE ORCHESTRA",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-27",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/new-years-downtownbeat-band-4/",
+      "show": "NEW YEAR’S DOWNTOWNBEAT BAND",
+      "price": 3000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-27",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/armir-li-modern-bop-electric-band-3/",
+      "show": "АРМИР ЛИ & MODERN BOP ELECTRIC BAND",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-27",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/downtownbeat-jam-286/",
+      "show": "NEW YEAR’S DOWNTOWNBEAT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-28",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/postmodern-jazz-party-48/",
+      "show": "POSTMODERN JAZZ PARTY",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-28",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/trane-zen-art-trio-spontannoj-muzyki-2/",
+      "show": "TRANE ZEN ART: ТРИО СПОНТАННОЙ МУЗЫКИ",
+      "price": 0,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-28",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cantaloop-jam-223/",
+      "show": "CANTALOOP JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-28",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/opera-night-club-14/",
+      "show": "OPERA NIGHT CLUB",
+      "price": 4000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvintet-lu-golovinoj/",
+      "show": "КВИНТЕТ ЛУ ГОЛОВИНОЙ",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/sergej-dolzhenkov-new-blood-big-band-27/",
+      "show": "СЕРГЕЙ ДОЛЖЕНКОВ & NEW BLOOD BIG BAND",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/sergej-golovnya/",
+      "show": "СЕРГЕЙ ГОЛОВНЯ",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/hot-club-de-russia-christmas-jazz-party/",
+      "show": "HOT CLUB DE RUSSIA: CHRISTMAS JAZZ PARTY",
+      "price": 2400,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-29",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/rising-sun-4tet-jam-4/",
+      "show": "RISING SUN 4TET JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/lrk-trio-i-varvara-ubel/",
+      "show": "ЛРК ТРИО И ВАРВАРА УБЕЛЬ",
+      "price": 8000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/alpert-brass-3/",
+      "show": "ALPERT BRASS",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/camerata-obscura/",
+      "show": "CAMERATA OBSCURA",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/belyj-ostrog-40/",
+      "show": "БЕЛЫЙ ОСТРОГ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-30",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/uragannyj-dzhem-pavla-timofeeva-394/",
+      "show": "«УРАГАННЫЙ ДЖЕМ» ПАВЛА ТИМОФЕЕВА",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-30/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 3 000 руб."
+    },
+    {
       "date": "2026-12-31",
       "time": "18:00",
-      "price": "1500–8000 ₽",
-      "url": "https://mxat.ru/afisha",
-      "address": "Камергерский пер., 3"
+      "url": "https://kozlovclub.ru/event/celentano-show-italyanskij-novyj-god/",
+      "show": "CELENTANO SHOW: ИТАЛЬЯНСКИЙ НОВЫЙ ГОД",
+      "price": 7000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
     },
     {
-      "venue": "Музей современного искусства «Гараж»",
-      "title": "Кинопоказ «Химера»",
-      "date": "2026-12-18",
-      "time": "19:30–21:40",
-      "price": "250–500 ₽",
-      "url": "https://garagemca.org/ru/events",
-      "address": "ул. Крымский Вал, 9, стр. 32"
-    },
-    {
-      "venue": "Музей современного искусства «Гараж»",
-      "title": "Медиация по проектам Ивана Новикова и Дарьи Сетевинец",
-      "date": "2026-12-19",
-      "time": "13:00–14:00",
-      "price": "Бесплатно",
-      "url": "https://garagemca.org/ru/events",
-      "address": "Дом Наркомфина"
-    },
-    {
-      "venue": "Музей современного искусства «Гараж»",
-      "title": "Арт-эксперимент. Форма и формочки",
-      "date": "2026-12-19",
-      "time": "по расписанию",
-      "price": "3500–4000 ₽",
-      "url": "https://garagemca.org/ru/events",
-      "address": "ЛАБ Музея"
-    },
-    {
-      "venue": "Музей современного искусства «Гараж»",
-      "title": "Сборная экскурсия по открытому хранению",
-      "date": "2026-12-30",
-      "time": "по расписанию",
-      "price": "1100 ₽",
-      "url": "https://garagemca.org/ru/events",
-      "address": "ул. Крымский Вал, 9, стр. 32"
-    },
-    {
-      "venue": "Московский Планетарий",
-      "title": "Галилей и тайны небесных сфер",
-      "date": "",
-      "time": "по расписанию",
-      "price": "от 3000 ₽",
-      "url": "https://www.planetarium-moscow.ru/afisha",
-      "address": "ул. Садовая-Кудринская, 5"
-    },
-    {
-      "venue": "Московский Планетарий",
-      "title": "Коперник",
-      "date": "",
-      "time": "по расписанию",
-      "price": "от 1900 ₽",
-      "url": "https://www.planetarium-moscow.ru/afisha",
-      "address": "ул. Садовая-Кудринская, 5"
-    },
-    {
-      "venue": "Московский Планетарий",
-      "title": "Главное чудо Вселенной",
-      "date": "",
-      "time": "по расписанию",
-      "price": "350–1000 ₽",
-      "url": "https://www.planetarium-moscow.ru/afisha",
-      "address": "ул. Садовая-Кудринская, 5"
-    },
-    {
-      "venue": "Московский Планетарий",
-      "title": "Космическая ловушка",
-      "date": "",
-      "time": "по расписанию",
-      "price": "от 8000 ₽",
-      "url": "https://www.planetarium-moscow.ru/afisha",
-      "address": "ул. Садовая-Кудринская, 5"
-    },
-    {
-      "venue": "ВДНХ и фонтанная аллея",
-      "title": "Искусство сцены. Академическая живопись",
-      "date": "",
-      "time": "ежедневно с 11:00",
-      "price": "по событиям",
-      "url": "https://vdnh.ru/events",
-      "address": "просп. Мира, 119"
-    },
-    {
-      "venue": "ВДНХ и фонтанная аллея",
-      "title": "ЭКСПО МЕЧТЫ",
-      "date": "",
-      "time": "ежедневно с 11:00",
-      "price": "по событиям",
-      "url": "https://vdnh.ru/events",
-      "address": "просп. Мира, 119"
-    },
-    {
-      "venue": "ВДНХ и фонтанная аллея",
-      "title": "Шелдон спасает Новый год",
-      "date": "2026-12-26",
-      "time": "16:00",
-      "price": "по событиям",
-      "url": "https://vdnh.ru/events",
-      "address": "просп. Мира, 119"
-    },
-    {
-      "venue": "Театр «Практика»",
-      "title": "Мама, я в Москве",
-      "date": "2026-12-18",
-      "time": "20:00",
-      "price": "1500–3500 ₽",
-      "url": "https://praktikatheatre.ru",
-      "address": "Трёхпрудный пер., 11/13"
-    },
-    {
-      "venue": "Театр «Практика»",
-      "title": "Щелкунчик",
-      "date": "2026-12-19",
-      "time": "по афише",
-      "price": "1500–3500 ₽",
-      "url": "https://praktikatheatre.ru",
-      "address": "Трёхпрудный пер., 11/13"
-    },
-    {
-      "venue": "Театр «Практика»",
-      "title": "Наивно. Супер",
-      "date": "2026-12-28",
+      "date": "2026-12-31",
       "time": "19:00",
-      "price": "1500–3500 ₽",
-      "url": "https://praktikatheatre.ru",
-      "address": "Трёхпрудный пер., 11/13"
+      "url": "https://kozlovclub.ru/event/novyj-god-so-svetlanoj-zhavoronkovoj-acoustic-soul/",
+      "show": "НОВЫЙ ГОД СО СВЕТЛАНОЙ ЖАВОРОНКОВОЙ & ACOUSTIC SOUL",
+      "price": 7000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
     },
     {
-      "venue": "Кинотеатр «Художественный»",
-      "title": "Афиша кинотеатра",
-      "date": "",
-      "time": "по сеансам",
-      "price": "500–1500 ₽",
-      "url": "https://cinema1909.ru",
-      "address": "Арбатская площадь, 14"
+      "date": "2026-12-31",
+      "time": "19:30",
+      "url": "https://kozlovclub.ru/event/jazzplay-sasha-magerova-3/",
+      "show": "НОВОГОДНИЙ ВЕЧЕР: JAZZPLAY & САША МАГЕРОВА",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит от 5 000 руб."
     },
     {
-      "venue": "Кинотеатр «Пионер»",
-      "title": "Афиша кинотеатра",
-      "date": "",
-      "time": "по сеансам",
-      "price": "400–800 ₽",
-      "url": "https://pioner-cinema.ru",
-      "address": "Кутузовский просп., 21"
+      "date": "2026-12-31",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/nani-eva-skazochnyj-novyj-god/",
+      "show": "НАНИ ЕВА",
+      "price": 7000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
     },
     {
-      "venue": "КАРО 11 Октябрь",
-      "title": "Афиша кинотеатра",
-      "date": "",
-      "time": "по сеансам",
-      "price": "400–1200 ₽",
-      "url": "https://karofilm.ru",
-      "address": "ул. Новый Арбат, 24"
+      "date": "2026-12-31",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/aleks-abra-sinatra-christmas-novogodnee-dzhazovoe-shou/",
+      "show": "АЛЕКС АБРА: «SINATRA CHRISTMAS. НОВОГОДНЕЕ ДЖАЗОВОЕ ШОУ»",
+      "price": 7000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
     },
     {
-      "venue": "Формула Кино (Европейский)",
-      "title": "Афиша кинотеатра",
-      "date": "",
-      "time": "по сеансам",
-      "price": "350–900 ₽",
-      "url": "https://formulakino.ru",
-      "address": "пл. Киевского вокзала, 2"
+      "date": "2026-12-31",
+      "time": "23:00",
+      "url": "https://kozlovclub.ru/event/novogodnyaya-noch-s-dj-koshl-2/",
+      "show": "НОВОГОДНЯЯ НОЧЬ С DJ KOSHL",
+      "price": null,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": "депозит 10 000 руб."
     },
     {
-      "venue": "Синема Парк (Метрополис)",
-      "title": "Афиша кинотеатра",
-      "date": "",
-      "time": "по сеансам",
-      "price": "400–1000 ₽",
-      "url": "https://cinemapark.ru",
-      "address": "Ленинградское ш., 16А"
+      "date": "2026-12-31",
+      "time": "23:00",
+      "url": "https://kozlovclub.ru/event/new-year-power-of-dj-tower-4/",
+      "show": "NEW YEAR POWER OF DJ TOWER",
+      "price": 20000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-01",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/balkanimans-band-balkanskij-opoxmel-2/",
+      "show": "BALKANIMANS BAND",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-01",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/novyj-god-s-arsenalom-3/",
+      "show": "НОВЫЙ ГОД С «АРСЕНАЛОМ»!",
+      "price": 6000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-01",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/olga-olejnikova-emergency-band-20-2/",
+      "show": "ОЛЬГА ОЛЕЙНИКОВА & EMERGENCY BAND",
+      "price": 6000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-01",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/new-years-friday-swing-3/",
+      "show": "NEW YEAR’S FRIDAY SWING",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-02",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-32/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-02",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/kvintet-viktorii-krivozubovoj-na-paru-slov-40-2/",
+      "show": "КВИНТЕТ ВИКТОРИИ КРИВОЗУБОВОЙ «НА ПАРУ СЛОВ»",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-02",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moscow-ragtime-band-262-2/",
+      "show": "MOSCOW RAGTIME BAND",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-02",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvintet-pavla-timofeeva-3/",
+      "show": "КВИНТЕТ ПАВЛА ТИМОФЕЕВА",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-02",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/dariel-rene-hot-havana-jazz-trio-kuba-38/",
+      "show": "DARIEL RENE & HOT HAVANA JAZZ TRIO (КУБА)",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-02",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/saturday-night-mishuris-blyuz-bend-5/",
+      "show": "SATURDAY NIGHT: МИШУРИС БЛЮЗ БЭНД",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-02",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/pavel-ershov-i-kvartet-dmitriya-kupcova-swing-gypsy-195/",
+      "show": "SWING & GYPSY",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-02",
+      "time": "23:59",
+      "url": "https://kozlovclub.ru/event/sticky-jam-64/",
+      "show": "STICKY JAM",
+      "price": null,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-03",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-33/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-03",
+      "time": "17:00",
+      "url": "https://kozlovclub.ru/event/acoustic-jam-session-348/",
+      "show": "ACOUSTIC JAM SESSION",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-03",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/new-years-downtownbeat-band-5/",
+      "show": "NEW YEAR’S DOWNTOWNBEAT BAND",
+      "price": 3000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-03",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/algorithm-kamerun-rossiya-10-2/",
+      "show": "ALGORITHM (КАМЕРУН/РОССИЯ)",
+      "price": 4000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-03",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/sofiya-acbexa-negga-91/",
+      "show": "СОФИЯ АЦБЕХА НЕГГА",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-03",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/masala-quartet-ivan-muralov-kirill-parenchuk/",
+      "show": "MASALA QUARTET / ИВАН МУРАЛОВ / КИРИЛЛ ПАРЕНЧУК",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-03",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/new-years-downtownbeat-jam-4/",
+      "show": "NEW YEAR’S DOWNTOWNBEAT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-04",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-39/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-04",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/vadim-ivashhenko-the-boneshakers-13-2/",
+      "show": "ВАДИМ ИВАЩЕНКО & THE BONESHAKERS",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-04",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/alexander-dovgopoly-project-46/",
+      "show": "ALEXANDER DOVGOPOLY PROJECT",
+      "price": 6000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-04",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cantaloop-jam-224/",
+      "show": "CANTALOOP JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-04",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/trane-zen-art-anton-zaletaev-i-lyotnyj-sezon-14/",
+      "show": "TRANE ZEN ART: АНТОН ЗАЛЕТАЕВ И «ЛЁТНЫЙ СЕЗОН»",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-05",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-36/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/telliodora-nothing-can-help-you-2/",
+      "show": "TELLIODORA",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvartet-marka-gajdara-8/",
+      "show": "КВАРТЕТ МАРКА ГАЙДАРА",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/rozhdestvenskij-vertep-anny-chajkovskoj/",
+      "show": "РОЖДЕСТВЕНСКИЙ ВЕРТЕП АННЫ ЧАЙКОВСКОЙ",
+      "price": 1800,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/aleksej-kuznecov-intelligentnyj-dzhaz-gitar-bend-99-2/",
+      "show": "АЛЕКСЕЙ КУЗНЕЦОВ: ИНТЕЛЛИГЕНТНЫЙ ДЖАЗ-ГИТАР-БЭНД",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-05",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/zharkij-vtornik-nyc-vibe-night-jam-12/",
+      "show": "«ЖАРКИЙ ВТОРНИК»: NYC VIBE NIGHT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-06",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-37/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-06",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/mukuch-sudzhyan-predstavlyaet-only-jazz-only-girls/",
+      "show": "МУКУЧ СУДЖЯН ПРЕДСТАВЛЯЕТ: «ONLY JAZZ ONLY GIRLS»",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cuba-live-7/",
+      "show": "CUBA LIVE",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/new-orleans-dreamers-igorya-i-poliny-yampolskix-32/",
+      "show": "NEW ORLEANS DREAMERS ИГОРЯ И ПОЛИНЫ ЯМПОЛЬСКИХ",
+      "price": 3000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/giya-dzagnidze-tribyut-eriku-kleptonu-8/",
+      "show": "ГИЯ ДЗАГНИДЗЕ",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-06",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/rodnaya-20-2/",
+      "show": "АНАСТАСИЯ РОДНАЯ И ГЕРМАН АВЕТИСОВ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-06",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/uragannyj-dzhem-pavla-timofeeva-395/",
+      "show": "«УРАГАННЫЙ ДЖЕМ» ПАВЛА ТИМОФЕЕВА",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-07",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/christmas-jazz-brunch-3/",
+      "show": "CHRISTMAS JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-07",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/100-jazz-band-stefaniya-damocidi-rossiya-greciya-17-2/",
+      "show": "100% JAZZ BAND & СТЕФАНИЯ ДАМОЦИДИ (РОССИЯ/ГРЕЦИЯ)",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-07",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/eteri-beriashvili-i-vitalij-kis/",
+      "show": "ЭТЕРИ БЕРИАШВИЛИ И ВИТАЛИЙ КИСЬ",
+      "price": 6000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-07",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/alyona-vojskaya-2/",
+      "show": "АЛЁНА ВОЙСКАЯ",
+      "price": 3000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-07",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/ani-minasi-quintet-5/",
+      "show": "ANI MINASI QUINTET",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-07",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/bolshoj-dzhazovyj-dzhem-100/",
+      "show": "БОЛЬШОЙ ДЖАЗОВЫЙ ДЖЕМ",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-08",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-38/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-08",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moonshine-alejandro-delgado/",
+      "show": "MOONSHINE & ALEJANDRO DELGADO",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-08",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/mishuris-blyuz-bend-4-2/",
+      "show": "МИШУРИС БЛЮЗ БЭНД",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-08",
+      "time": "19:00",
+      "url": "https://kozlovclub.ru/event/zona-4-5-34/",
+      "show": "ЗОНА 4/5",
+      "price": null,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-08",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/arsenal-pozdravlyaet-s-rozhdestvom/",
+      "show": "«АРСЕНАЛ» ПОЗДРАВЛЯЕТ С РОЖДЕСТВОМ!",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-08",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/somewhere-music-session-kamerun-rossiya-3-2/",
+      "show": "SOMEWHERE MUSIC SESSION (КАМЕРУН/РОССИЯ)",
+      "price": 4000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-08",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/christmas-friday-swing-2/",
+      "show": "CHRISTMAS FRIDAY SWING",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-08",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-night-afro-dite-yamajka-rossiya-11-2/",
+      "show": "FRIDAY NIGHT: AFRO-DITE (ЯМАЙКА/РОССИЯ)",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-09",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-34/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-09",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moscow-ragtime-band-262-3/",
+      "show": "MOSCOW RAGTIME BAND",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-09",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/lena-sheri-buglers-2/",
+      "show": "ЛЕНА ШЕРИ & BUGLERS",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-09",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/daniil-kramer/",
+      "show": "ДАНИИЛ КРАМЕР",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-09",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/pavel-ershov-i-kvartet-dmitriya-kupcova-swing-gypsy-196/",
+      "show": "SWING & GYPSY",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-09",
+      "time": "23:59",
+      "url": "https://kozlovclub.ru/event/jointrip-kuba-rossiya-tribyut-dzhimi-xendriksu/",
+      "show": "JOINTRIP (КУБА/РОССИЯ): ТРИБЬЮТ ДЖИМИ ХЕНДРИКСУ",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-10",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/new-years-jazz-brunch-35/",
+      "show": "NEW YEAR’S JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:00",
+      "url": "https://kozlovclub.ru/event/termen-bogatyreva-shapovalov/",
+      "show": "ТЕРМЕН / БОГАТЫРЕВА / ШАПОВАЛОВ",
+      "price": 1800,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-10",
+      "time": "17:00",
+      "url": "https://kozlovclub.ru/event/acoustic-jam-session-352/",
+      "show": "ACOUSTIC JAM SESSION",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-10",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/evgenij-abramov-sakhra-5/",
+      "show": "ЕВГЕНИЙ АБРАМОВ & SAKHRA",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-10",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/christmas-downtownbeat-jam-3/",
+      "show": "CHRISTMAS DOWNTOWNBEAT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-10",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/bdo-petra-vostokova-42/",
+      "show": "БДО ПЕТРА ВОСТОКОВА: ДЖАЗ-СЮИТА «ЩЕЛКУНЧИК»",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-10",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/armir-lee-modern-bop-electric-band-4-2/",
+      "show": "АРМИР ЛИ & MODERN BOP ELECTRIC BAND",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-11",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cantaloop-jam-225/",
+      "show": "CANTALOOP JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-11",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/trane-zen-art-topot-arkestra-3/",
+      "show": "TRANE ZEN ART: ТОПОТ АРКЕСТРА",
+      "price": 0,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-11",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/trio-riada-mammadova-2/",
+      "show": "ТРИО РИАДА МАММАДОВА",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvartet-7-11-4/",
+      "show": "КВАРТЕТ 7/11",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/olga-olejnikova-i-jazzprom-arama-zurabyana-2/",
+      "show": "ОЛЬГА ОЛЕЙНИКОВА И «JAZZPROM» АРАМА ЗУРАБЯНА",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/shilkloper-starostin-volkov/",
+      "show": "ШИЛКЛОПЕР – СТАРОСТИН – ВОЛКОВ",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/hot-club-de-russia-some-like-it-hot-2/",
+      "show": "HOT CLUB DE RUSSIA: SOME LIKE IT HOT",
+      "price": 1800,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-12",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/rising-sun-4tet-jam-5/",
+      "show": "RISING SUN 4TET JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/planckstone-62/",
+      "show": "PLANCK’STONE",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/opera-night-club-14-2/",
+      "show": "OPERA NIGHT CLUB",
+      "price": 4000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/pyotr-nalich-camerata-obscura-3/",
+      "show": "ПЁТР НАЛИЧ & CAMERATA OBSCURA",
+      "price": 7000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/kle2go-42-2/",
+      "show": "KLE2GO",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-13",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/uragannyj-dzhem-pavla-timofeeva-396/",
+      "show": "«УРАГАННЫЙ ДЖЕМ» ПАВЛА ТИМОФЕЕВА",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-14",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anatolij-osipov/",
+      "show": "АНАТОЛИЙ ОСИПОВ",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-14",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/noema-2/",
+      "show": "NOEMA",
+      "price": 1800,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-14",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvartet-talya-babickogo-i-elizaveta-mizhirovskaya/",
+      "show": "КВАРТЕТ ТАЛЯ БАБИЦКОГО И МИЛЛА САРКИСЯН",
+      "price": 2800,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-14",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/kvintet-maksima-durova-38/",
+      "show": "КВИНТЕТ МАКСИМА ДУРОВА",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-14",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/bolshoj-dzhazovyj-dzhem-101/",
+      "show": "БОЛЬШОЙ ДЖАЗОВЫЙ ДЖЕМ",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/hello-satchmo-17-2/",
+      "show": "HELLO, SATCHMO!",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/django-friends-58/",
+      "show": "DJANGO FRIENDS",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-15",
+      "time": "19:00",
+      "url": "https://kozlovclub.ru/event/zona-4-5-37/",
+      "show": "ЗОНА 4/5",
+      "price": null,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anna-koroleva-i-arsenal-alekseya-kozlova-124/",
+      "show": "АННА КОРОЛЕВА И «АРСЕНАЛ» АЛЕКСЕЯ КОЗЛОВА",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-15",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/celentano-show-23-2/",
+      "show": "CELENTANO SHOW",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-15",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-night-jazzplay-sasha-magerova-29/",
+      "show": "FRIDAY NIGHT: JAZZPLAY & САША МАГЕРОВА",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-15",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-swing-317/",
+      "show": "FRIDAY SWING",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-16",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/saturday-jazz-brunch-251/",
+      "show": "SATURDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/alisa-ignateva-20/",
+      "show": "АЛИСА ИГНАТЬЕВА",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moscow-ragtime-band-262-4/",
+      "show": "MOSCOW RAGTIME BAND",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/fonograf-dzhaz-kvintet-novyj-god-s-sergeem-zhilinym/",
+      "show": "ФОНОГРАФ ДЖАЗ КВИНТЕТ: «НОВЫЙ ГОД С СЕРГЕЕМ ЖИЛИНЫМ»",
+      "price": 6000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-16",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/pavel-ershov-i-kvartet-dmitriya-kupcova-swing-gypsy-197/",
+      "show": "SWING & GYPSY",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-16",
+      "time": "23:59",
+      "url": "https://kozlovclub.ru/event/yanko-santana-i-orquesta-el-domi-dominikana-7/",
+      "show": "ЯНКО САНТАНА И ORQUESTA EL DOMI (ДОМИНИКАНА)",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-17",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/sunday-jazz-brunch-254/",
+      "show": "SUNDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-17",
+      "time": "15:00",
+      "url": "https://kozlovclub.ru/event/yan-bederman-i-bronislav-vinogrodskij-29-2/",
+      "show": "ЯН БЕДЕРМАН И БРОНИСЛАВ ВИНОГРОДСКИЙ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-17",
+      "time": "17:00",
+      "url": "https://kozlovclub.ru/event/acoustic-jam-session-351/",
+      "show": "ACOUSTIC JAM SESSION",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-17",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/1000-k-aure/",
+      "show": "«+1000 К АУРЕ»",
+      "price": 1800,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-17",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/marimba-plus-117/",
+      "show": "MARIMBA PLUS",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-17",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/downtownbeat-jam-288/",
+      "show": "DOWNTOWNBEAT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-17",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/yuliya-saveleva-i-golos-xikari-12/",
+      "show": "ЮЛИЯ САВЕЛЬЕВА И «ГОЛОС ХИКАРИ»",
+      "price": 4000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-18",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/igor-dzhavad-zade-drums-dreams-2/",
+      "show": "ИГОРЬ ДЖАВАД-ЗАДЕ & DRUMS DREAMS",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-18",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cantaloop-jam-226/",
+      "show": "CANTALOOP JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 2 000 руб."
+    },
+    {
+      "date": "2027-01-19",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/larisa-dolina-eyo-luchshie-studenty-i-orkestr-yuriya-koveshnikova/",
+      "show": "ЛАРИСА ДОЛИНА, ЕЁ ЛУЧШИЕ СТУДЕНТЫ И ОРКЕСТР ЮРИЯ КОВЕШНИКОВА",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-19",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/natalya-skvorcova-maksim-kabalskis-polina-belan/",
+      "show": "НАТАЛЬЯ СКВОРЦОВА – МАКСИМ КАБАЛЬСКИС – ПОЛИНА БЕЛАН",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-19",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/zharkij-vtornik-nyc-vibe-night-jam-13/",
+      "show": "«ЖАРКИЙ ВТОРНИК»: NYC VIBE NIGHT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-20",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cigar-hall-9/",
+      "show": "CIGAR HALL",
+      "price": 3000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-20",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/aleksej-popov-kruglyj-kot-3-2/",
+      "show": "КВАРТЕТ АЛЕКСЕЯ ПОПОВА (СПБ/МОСКВА)",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-20",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvintet-antona-gorbunova-41-2/",
+      "show": "КВИНТЕТ АНТОНА ГОРБУНОВА",
+      "price": 2000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-20",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/sergej-filatov-sergej-klevenskij-yurij-novgorodskij/",
+      "show": "СЕРГЕЙ ФИЛАТОВ – СЕРГЕЙ КЛЕВЕНСКИЙ – ЮРИЙ НОВГОРОДСКИЙ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-20",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/uragannyj-dzhem-pavla-timofeeva-397/",
+      "show": "«УРАГАННЫЙ ДЖЕМ» ПАВЛА ТИМОФЕЕВА",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-21",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/zina-alimova-soul-bridge/",
+      "show": "ЗИНА АЛИМОВА & SOUL BRIDGE",
+      "price": 1800,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-21",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvartet-nikolaya-kulikova-15/",
+      "show": "КВАРТЕТ НИКОЛАЯ КУЛИКОВА",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-21",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anna-buturlina/",
+      "show": "АННА БУТУРЛИНА",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-21",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/anna-gofman-11/",
+      "show": "АННА ГОФМАН",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-21",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/bolshoj-dzhazovyj-dzhem-102/",
+      "show": "БОЛЬШОЙ ДЖАЗОВЫЙ ДЖЕМ",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-22",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/marina-shakleina-shabadobo-jazz-band-10-2/",
+      "show": "МАРИНА ШАКЛЕИНА & SHABADOBO JAZZ BAND",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-22",
+      "time": "19:00",
+      "url": "https://kozlovclub.ru/event/zona-4-5-35/",
+      "show": "ЗОНА 4/5",
+      "price": null,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-22",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anna-koroleva-i-arsenal-alekseya-kozlova-126/",
+      "show": "АННА КОРОЛЕВА И «АРСЕНАЛ» АЛЕКСЕЯ КОЗЛОВА",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-22",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-swing-318/",
+      "show": "FRIDAY SWING",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-23",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/saturday-jazz-brunch-252/",
+      "show": "SATURDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-23",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/dmitrij-kazachkov-i-yuriy-myagkov/",
+      "show": "ДМИТРИЙ КАЗАЧКОВ И ЮРИЙ МЯГКОВ",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-23",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moscow-ragtime-band-262-6/",
+      "show": "MOSCOW RAGTIME BAND",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-23",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/dizzi-datch-dak-3/",
+      "show": "ДИЗЗИ ДАТЧ ДАК",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-23",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/pavel-ershov-i-kvartet-dmitriya-kupcova-swing-gypsy-198/",
+      "show": "SWING & GYPSY",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-23",
+      "time": "23:59",
+      "url": "https://kozlovclub.ru/event/tribute-night-jamiroquai-12/",
+      "show": "TRIBUTE NIGHT: JAMIROQUAI",
+      "price": 2000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-24",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/sunday-jazz-brunch-255/",
+      "show": "SUNDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-24",
+      "time": "15:00",
+      "url": "https://kozlovclub.ru/event/andrej-vinogradov-85-2/",
+      "show": "АНДРЕЙ ВИНОГРАДОВ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-24",
+      "time": "17:00",
+      "url": "https://kozlovclub.ru/event/acoustic-jam-session-349/",
+      "show": "ACOUSTIC JAM SESSION",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-24",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/downtownbeat-jam-289/",
+      "show": "DOWNTOWNBEAT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-24",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/mila-dinershtejn/",
+      "show": "МИЛА ДИНЕРШТЕЙН",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-24",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/vosmoj-gitarnyj-festival-imeni-dzhango-rejnxardta/",
+      "show": "ВОСЬМОЙ ГИТАРНЫЙ ФЕСТИВАЛЬ ИМЕНИ ДЖАНГО РЕЙНХАРДТА",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-24",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/backstage-band-18-2/",
+      "show": "BACKSTAGE BAND",
+      "price": 2400,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-25",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/orkestr-svyatoslava-tekucheva-i-zvezda/",
+      "show": "ОРКЕСТР СВЯТОСЛАВА ТЕКУЧЕВА И ЗВЕЗДА",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-25",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/cantaloop-jam-227/",
+      "show": "CANTALOOP JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-26",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/irina-aksyonova/",
+      "show": "ИРИНА АКСЁНОВА",
+      "price": 2000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-26",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/kvartet-lu-golovinoj-3/",
+      "show": "КВАРТЕТ ЛУ ГОЛОВИНОЙ",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-26",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anna-koroleva-i-andrey-mikita/",
+      "show": "АНДРЕЙ МИКИТА & АННА КОРОЛЕВА",
+      "price": 2000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-26",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/hot-club-de-russia-the-kozmics/",
+      "show": "HOT CLUB DE RUSSIA: THE KOZMICS",
+      "price": 1800,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-26",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/rising-sun-4tet-jam-6/",
+      "show": "RISING SUN 4TET JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-27",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/sergej-dolzhenkov-new-blood-big-band-28/",
+      "show": "СЕРГЕЙ ДОЛЖЕНКОВ & NEW BLOOD BIG BAND",
+      "price": 4000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-27",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/postmodern-jazz-party-49/",
+      "show": "POSTMODERN JAZZ PARTY",
+      "price": 5000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-27",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/opera-night-club-16/",
+      "show": "OPERA NIGHT CLUB",
+      "price": 4000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-27",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/belyj-ostrog-39-2/",
+      "show": "БЕЛЫЙ ОСТРОГ",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-27",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/uragannyj-dzhem-pavla-timofeeva-398/",
+      "show": "«УРАГАННЫЙ ДЖЕМ» ПАВЛА ТИМОФЕЕВА",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-28",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/dmitrij-mospan-i-mosdzhaz-kvartet-2/",
+      "show": "ДМИТРИЙ МОСЬПАН И «МОСДЖАЗ КВАРТЕТ»",
+      "price": 2000,
+      "scene": "The Beat",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-28",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/mariam-merabova-16/",
+      "show": "МАРИАМ МЕРАБОВА",
+      "price": 7000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-28",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/bolshoj-dzhazovyj-dzhem-103/",
+      "show": "БОЛЬШОЙ ДЖАЗОВЫЙ ДЖЕМ",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-29",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/mukuch-sudzhyan-predstavlyaet-kvintet-sofi-odikadze/",
+      "show": "МУКУЧ СУДЖЯН ПРЕДСТАВЛЯЕТ: КВИНТЕТ СОФЬИ ОДИКАДЗЕ",
+      "price": 2000,
+      "scene": "Клуб Алексея Козлова",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-29",
+      "time": "19:00",
+      "url": "https://kozlovclub.ru/event/zona-4-5-36/",
+      "show": "ЗОНА 4/5",
+      "price": null,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-29",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/anna-koroleva-i-arsenal-alekseya-kozlova-125/",
+      "show": "АННА КОРОЛЕВА И «АРСЕНАЛ» АЛЕКСЕЯ КОЗЛОВА",
+      "price": 5000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-29",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/jointrip-kuba-rossiya-14-2/",
+      "show": "JOINTRIP (КУБА/РОССИЯ)",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-29",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-swing-319/",
+      "show": "FRIDAY SWING",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-29",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/friday-night-jazzplay-margarita-simanova-5/",
+      "show": "FRIDAY NIGHT: JAZZPLAY & МАРГАРИТА СИМАНОВА",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-30",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/saturday-jazz-brunch-253/",
+      "show": "SATURDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-30",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/telliodora-andrej-maruxin-48-2/",
+      "show": "TELLIODORA & АНДРЕЙ МАРУХИН",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-30",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/moscow-ragtime-band-262-5/",
+      "show": "MOSCOW RAGTIME BAND",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-30",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/olga-sinyaeva-allseeband-27/",
+      "show": "ОЛЬГА СИНЯЕВА & ALLSEEBAND",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-30",
+      "time": "21:00",
+      "url": "https://kozlovclub.ru/event/afro-dite-yamajka-rossiya-36-2/",
+      "show": "AFRO-DITE (ЯМАЙКА/РОССИЯ)",
+      "price": 3000,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-30",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/pavel-ershov-i-kvartet-dmitriya-kupcova-swing-gypsy-199/",
+      "show": "SWING & GYPSY",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-30",
+      "time": "22:00",
+      "url": "https://kozlovclub.ru/event/saturday-night-moreiras-jazz-band-kuba-2/",
+      "show": "SATURDAY NIGHT: MOREIRA’S JAZZ BAND (КУБА)",
+      "price": 3000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-31",
+      "time": "13:00",
+      "url": "https://kozlovclub.ru/event/si-dzhem-zima-2027-koncert-marafon/",
+      "show": "СИ-ДЖЕМ ЗИМА 2027: КОНЦЕРТ-МАРАФОН",
+      "price": 2000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-31",
+      "time": "14:00",
+      "url": "https://kozlovclub.ru/event/sunday-jazz-brunch-256/",
+      "show": "SUNDAY JAZZ BRUNCH",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-01-31",
+      "time": "17:00",
+      "url": "https://kozlovclub.ru/event/acoustic-jam-session-350/",
+      "show": "ACOUSTIC JAM SESSION",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 2 000 руб."
+    },
+    {
+      "date": "2027-01-31",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/ilugdin-trio-82-2/",
+      "show": "ИЛУГДИН ТРИО",
+      "price": 3000,
+      "scene": "Главная сцена",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-31",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/raisa-saed-shax-i-druzya/",
+      "show": "РАИСА САЕД-ШАХ И ДРУЗЬЯ",
+      "price": 1800,
+      "scene": "сцена Unplugged",
+      "other": true,
+      "fee": ""
+    },
+    {
+      "date": "2027-01-31",
+      "time": "20:00",
+      "url": "https://kozlovclub.ru/event/downtownbeat-jam-287/",
+      "show": "DOWNTOWNBEAT JAM",
+      "price": null,
+      "scene": "The Beat",
+      "other": false,
+      "fee": "депозит 1 000 руб."
+    },
+    {
+      "date": "2027-02-05",
+      "time": "18:00",
+      "url": "https://kozlovclub.ru/event/mukuch-sudzhyan-predstavlyaet-jazz-aura-sextet/",
+      "show": "МУКУЧ СУДЖЯН ПРЕДСТАВЛЯЕТ: JAZZ AURA SEXTET",
+      "price": 2000,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2027-02-07",
+      "time": "20:30",
+      "url": "https://kozlovclub.ru/event/karina-kozhevnikova-i-dzhazovaya-feeriya/",
+      "show": "КАРИНА КОЖЕВНИКОВА И «ДЖАЗОВАЯ ФЕЕРИЯ»",
+      "price": 1800,
+      "scene": "Мансарда",
+      "other": false,
+      "fee": ""
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/igor-sklyar-jazz-classic-community_2026-12-19_19-30",
+      "show": "Игорь Скляр Jazz Classic Community",
+      "price": null
+    },
+    {
+      "date": "2026-12-19",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-funk-club-project_2026-12-19_22-00",
+      "show": "Ночной концерт: Funk Club Project",
+      "price": null
+    },
+    {
+      "date": "2026-12-20",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/juan-horlendis-kuba_2026-12-20_19-00",
+      "show": "Juan Horlendis (Куба)",
+      "price": null
+    },
+    {
+      "date": "2026-12-21",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/igor-butman-i-moskovskij-dzhazovyj-orkestr_2026-12-21_19-30",
+      "show": "Игорь Бутман и Московский джазовый оркестр",
+      "price": null
+    },
+    {
+      "date": "2026-12-22",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/fantine_2026-12-22_19-30",
+      "show": "Фантине",
+      "price": null
+    },
+    {
+      "date": "2026-12-24",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2026-12-24_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2026-12-24",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-ansambl-ariya-samojlenko_2026-12-24_22-00",
+      "show": "Ночной концерт: Ансамбль Ария Самойленко",
+      "price": null
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2026-12-25_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2026-12-25",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-ekaterina-samkova-moscow-guitar-project_2026-12-25_22-00",
+      "show": "Ночной концерт: Екатерина Самкова & Moscow Guitar Project",
+      "price": null
+    },
+    {
+      "date": "2026-12-26",
+      "time": "16:30",
+      "url": "https://moscow.butmanclub.ru/concerts/viktor-dobronravov-i-lrk-trio_2026-12-26_16-30",
+      "show": "Виктор Добронравов и LRK Trio",
+      "price": null
+    },
+    {
+      "date": "2026-12-26",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/viktor-dobronravov-i-lrk-trio_2026-12-26_19-30",
+      "show": "Виктор Добронравов и LRK Trio",
+      "price": null
+    },
+    {
+      "date": "2026-12-26",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-funk-club-project_2026-12-26_22-00",
+      "show": "Ночной концерт: Funk Club Project",
+      "price": null
+    },
+    {
+      "date": "2026-12-27",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/leningradskij-patefon_2026-12-27_19-00",
+      "show": "Ленинградский Патефон",
+      "price": null
+    },
+    {
+      "date": "2026-12-28",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/trio-olega-akkuratova_2026-12-28_19-30",
+      "show": "Трио Олега Аккуратова",
+      "price": null
+    },
+    {
+      "date": "2026-12-29",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/gosha-kuczenko-i-gruppa-gk_2026-12-29_18-00",
+      "show": "Гоша Куценко и группа ГК",
+      "price": null
+    },
+    {
+      "date": "2026-12-29",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/gosha-kuczenko-i-gruppa-gk_2026-12-29_21-00",
+      "show": "Гоша Куценко и группа ГК",
+      "price": null
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/somewhere-music-session_2026-12-30_19-30",
+      "show": "Somewhere Music Session",
+      "price": null
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/novogodnyaya-noch-s-dmitriem-haratyanom_2026-12-31_22-00",
+      "show": "Новогодняя ночь с Дмитрием Харатьяном",
+      "price": null
+    },
+    {
+      "date": "2027-01-01",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/hot-havana-orchestra_2027-01-01_18-00",
+      "show": "Hot Havana Orchestra",
+      "price": null
+    },
+    {
+      "date": "2027-01-01",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/hot-havana-orchestra_2027-01-01_21-00",
+      "show": "Hot Havana Orchestra",
+      "price": null
+    },
+    {
+      "date": "2027-01-02",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/gruppa-feelins-i-boris-savoldelli_2027-01-02_18-00",
+      "show": "Группа Feelin’s и Boris Savoldelli",
+      "price": null
+    },
+    {
+      "date": "2027-01-02",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/gruppa-feelins-i-boris-savoldelli_2027-01-02_21-00",
+      "show": "Группа Feelin’s и Boris Savoldelli",
+      "price": null
+    },
+    {
+      "date": "2027-01-02",
+      "time": "23:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-mark-gajdar_2027-01-02_23-00",
+      "show": "Ночной концерт: Марк Гайдар",
+      "price": null
+    },
+    {
+      "date": "2027-01-03",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/real-jam-band_2027-01-03_18-00",
+      "show": "Real Jam Band",
+      "price": null
+    },
+    {
+      "date": "2027-01-03",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/real-jam-band-kopiya_2027-01-03_21-00",
+      "show": "Real Jam Band",
+      "price": null
+    },
+    {
+      "date": "2027-01-04",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/zhenya-lyubich_2027-01-04_18-00",
+      "show": "Женя Любич",
+      "price": null
+    },
+    {
+      "date": "2027-01-04",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/zhenya-lyubich_2027-01-04_21-00",
+      "show": "Женя Любич",
+      "price": null
+    },
+    {
+      "date": "2027-01-04",
+      "time": "23:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-mark-gajdar_2027-01-04_23-00",
+      "show": "Ночной концерт: Марк Гайдар",
+      "price": null
+    },
+    {
+      "date": "2027-01-05",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/oleg-i-natalya-butman-bend_2027-01-05_18-00",
+      "show": "Олег и Наталья Бутман Бэнд",
+      "price": null
+    },
+    {
+      "date": "2027-01-05",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/oleg-i-natalya-butman-bend_2027-01-05_21-00",
+      "show": "Олег и Наталья Бутман Бэнд",
+      "price": null
+    },
+    {
+      "date": "2027-01-06",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/alla-rid_2027-01-06_18-00",
+      "show": "Алла Рид",
+      "price": null
+    },
+    {
+      "date": "2027-01-06",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/alla-rid_2027-01-06_21-00",
+      "show": "Алла Рид",
+      "price": null
+    },
+    {
+      "date": "2027-01-06",
+      "time": "23:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-mark-gajdar_2027-01-06_23-00",
+      "show": "Ночной концерт: Марк Гайдар",
+      "price": null
+    },
+    {
+      "date": "2027-01-07",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/malenkij-orkestr-i-aleksej-goman_2027-01-07_18-00",
+      "show": "«Маленький оркестр» и Алексей Гоман",
+      "price": null
+    },
+    {
+      "date": "2027-01-07",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/malenkij-orkestr-i-aleksej-goman_2027-01-07_21-00",
+      "show": "«Маленький оркестр» и Алексей Гоман",
+      "price": null
+    },
+    {
+      "date": "2027-01-08",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/fantine_2027-01-08_18-00",
+      "show": "Фантине",
+      "price": null
+    },
+    {
+      "date": "2027-01-08",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/fantine_2027-01-08_21-00",
+      "show": "Фантине",
+      "price": null
+    },
+    {
+      "date": "2027-01-09",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/sasha-almazova-i-non-cadenza_2027-01-09_18-00",
+      "show": "Саша Алмазова и Non Cadenza",
+      "price": null
+    },
+    {
+      "date": "2027-01-09",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/sasha-almazova-i-non-cadenza_2027-01-09_21-00",
+      "show": "Саша Алмазова и Non Cadenza",
+      "price": null
+    },
+    {
+      "date": "2027-01-10",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/alexander-dovgopoly-project_2027-01-10_19-00",
+      "show": "Alexander Dovgopoly Project",
+      "price": null
+    },
+    {
+      "date": "2027-01-11",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/dzhazovyj-orkestr-denisa-melnikova_2027-01-11_19-30",
+      "show": "Джазовый оркестр Дениса Мельникова",
+      "price": null
+    },
+    {
+      "date": "2027-01-12",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/balkanimans-band_2027-01-12_19-30",
+      "show": "Balkanimans band",
+      "price": null
+    },
+    {
+      "date": "2027-01-13",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/algorithm_2027-01-13_19-30",
+      "show": "Algorithm",
+      "price": null
+    },
+    {
+      "date": "2027-01-14",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-ekaterina-samkova-moscow-guitar-project_2027-01-14_22-00",
+      "show": "Ночной концерт: Екатерина Самкова & Moscow Guitar Project",
+      "price": null
+    },
+    {
+      "date": "2027-01-15",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/dmitrij-noskov-i-ego-kvintet_2027-01-15_19-30",
+      "show": "Дмитрий Носков и его квинтет",
+      "price": null
+    },
+    {
+      "date": "2027-01-16",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/varvara-ubel-band_2027-01-16_19-30",
+      "show": "Варвара Убель & Band",
+      "price": null
+    },
+    {
+      "date": "2027-01-16",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-funk-club-project_2027-01-16_22-00",
+      "show": "Ночной концерт: Funk Club Project",
+      "price": null
+    },
+    {
+      "date": "2027-01-17",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/viktor-dobronravov-i-lrk-trio_2027-01-17_19-00",
+      "show": "Виктор Добронравов и LRK Trio",
+      "price": null
+    },
+    {
+      "date": "2027-01-18",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/igor-butman-i-moskovskij-dzhazovyj-orkestr_2027-01-18_19-30",
+      "show": "Игорь Бутман и Московский джазовый оркестр",
+      "price": null
+    },
+    {
+      "date": "2027-01-19",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/trio-olega-akkuratova_2027-01-19_19-30",
+      "show": "Трио Олега Аккуратова",
+      "price": null
+    },
+    {
+      "date": "2027-01-20",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/somewhere-music-session_2027-01-20_19-30",
+      "show": "Somewhere Music Session",
+      "price": null
+    },
+    {
+      "date": "2027-01-21",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/valerij-syutkin-i-ansambl-s-o-s-plus_2027-01-21_18-00",
+      "show": "Валерий Сюткин и ансамбль S.O.S (plus)",
+      "price": null
+    },
+    {
+      "date": "2027-01-21",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/valerij-syutkin-i-ansambl-s-o-s-plus_2027-01-21_21-00-copy_2027-01-21_21-00",
+      "show": "Валерий Сюткин и ансамбль S.O.S (plus)",
+      "price": null
+    },
+    {
+      "date": "2027-01-21",
+      "time": "22:30",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-ekaterina-samkova-moscow-guitar-project_2027-01-21_22-30",
+      "show": "Ночной концерт: Екатерина Самкова & Moscow Guitar Project",
+      "price": null
+    },
+    {
+      "date": "2027-01-22",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/gruppa-kvartal_2027-01-22_19-30",
+      "show": "Группа «Квартал»",
+      "price": null
+    },
+    {
+      "date": "2027-01-23",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2027-01-23_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2027-01-23",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-funk-club-project_2027-01-23_22-00",
+      "show": "Ночной концерт: Funk Club Project",
+      "price": null
+    },
+    {
+      "date": "2027-01-24",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nani-eva-i-bend_2027-01-24_19-00",
+      "show": "Нани Ева и Бэнд",
+      "price": null
+    },
+    {
+      "date": "2027-01-25",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/igor-butman-i-moskovskij-dzhazovyj-orkestr_2027-01-25_19-30",
+      "show": "Игорь Бутман и Московский джазовый оркестр",
+      "price": null
+    },
+    {
+      "date": "2027-01-26",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/boris-berezovskij-i-blues-doctors_2027-01-26_19-30",
+      "show": "Борис Березовский и Blues Doctors",
+      "price": null
+    },
+    {
+      "date": "2027-01-27",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/wild-brass_2027-01-27_19-30",
+      "show": "Wild Brass – Дикий Брасс",
+      "price": null
+    },
+    {
+      "date": "2027-01-28",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/gosha-kuczenko-i-gruppa-gk_2027-01-28_19-30",
+      "show": "Гоша Куценко и группа ГК",
+      "price": null
+    },
+    {
+      "date": "2027-01-28",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoj-konczert-ekaterina-samkova-moscow-guitar-project_2027-01-28_22-00",
+      "show": "Ночной концерт: Екатерина Самкова & Moscow Guitar Project",
+      "price": null
+    },
+    {
+      "date": "2027-01-29",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2027-01-29_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2027-01-30",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/billi-novik-i-peterburgskij-dzhazovyj-aktiv_2027-01-30_19-30",
+      "show": "Билли Новик и Петербургский Джазовый Актив",
+      "price": null
+    },
+    {
+      "date": "2027-01-30",
+      "time": "22:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nochnoi-konczert-funk-club-project_2027-01-30_22-00",
+      "show": "Ночной концерт: Funk Club Project",
+      "price": null
+    },
+    {
+      "date": "2027-01-31",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/stankov-jazz-band_2027-01-31_19-00",
+      "show": "Stankov Jazz Band",
+      "price": null
+    },
+    {
+      "date": "2027-02-01",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/igor-butman-i-moskovskij-dzhazovyj-orkestr_2027-02-01_19-30",
+      "show": "Игорь Бутман и Московский джазовый оркестр",
+      "price": null
+    },
+    {
+      "date": "2027-02-03",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/moscow-klezmer-band_2027-02-03_19-30",
+      "show": "Moscow Klezmer Band",
+      "price": null
+    },
+    {
+      "date": "2027-02-04",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vladimir-ivanov-ornithology-s-uchastiem-igorya-butmana-i-nikolaya-devlet-kildeeva_2027-02-04_19-30",
+      "show": "ORNITHOLOGY Владимира Иванова",
+      "price": null
+    },
+    {
+      "date": "2027-02-05",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2027-02-05_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2027-02-06",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2027-02-06_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2027-02-07",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/muzykalnoe-komedijnoe-shou-repanutye_2027-02-07_19-00",
+      "show": "Музыкальное комедийное шоу «Репанутые»",
+      "price": null
+    },
+    {
+      "date": "2027-02-08",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/igor-butman-i-moskovskij-dzhazovyj-orkestr_2027-02-08_19-30",
+      "show": "Игорь Бутман и Московский джазовый оркестр",
+      "price": null
+    },
+    {
+      "date": "2027-02-10",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/trio-olega-akkuratova_2027-02-10_19-30",
+      "show": "Трио Олега Аккуратова",
+      "price": null
+    },
+    {
+      "date": "2027-02-11",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/horonko-orkestr_2026-07-03_19-30-copy_2027-02-11_19-30",
+      "show": "Хоронько Оркестр",
+      "price": null
+    },
+    {
+      "date": "2027-02-12",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/viktor-dobronravov-i-lrk-trio_2027-02-12_19-30",
+      "show": "Виктор Добронравов и LRK Trio",
+      "price": null
+    },
+    {
+      "date": "2027-02-15",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/igor-butman-i-moskovskij-dzhazovyj-orkestr_2027-02-15_19-30",
+      "show": "Игорь Бутман и Московский джазовый оркестр",
+      "price": null
+    },
+    {
+      "date": "2027-02-19",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/dmitrij-noskov-i-ego-kvintet_2027-02-19_19-30",
+      "show": "Дмитрий Носков и его квинтет",
+      "price": null
+    },
+    {
+      "date": "2027-02-20",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/alisa-voks-i-kvartet-olega-butmana_2027-02-20_19-30",
+      "show": "Алиса Вокс и Квартет Олега Бутмана",
+      "price": null
+    },
+    {
+      "date": "2027-02-22",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/leningradskij-patefon_2027-02-22_19-30",
+      "show": "Ленинградский Патефон",
+      "price": null
+    },
+    {
+      "date": "2027-02-23",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/aglaya-shilovskaya-i-lrk-trio-kopiya_2027-02-23_19-30",
+      "show": "Аглая Шиловская и LRK Trio",
+      "price": null
+    },
+    {
+      "date": "2027-02-25",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/petr-nalich_2027-02-25_19-30",
+      "show": "Петр Налич",
+      "price": null
+    },
+    {
+      "date": "2027-02-26",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/petr-nalich_2027-02-26_19-30",
+      "show": "Петр Налич",
+      "price": null
+    },
+    {
+      "date": "2027-02-27",
+      "time": "16:00",
+      "url": "https://moscow.butmanclub.ru/concerts/billys-band_2027-02-27_16-00",
+      "show": "Billy’s Band",
+      "price": null
+    },
+    {
+      "date": "2027-02-27",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/billys-band_2027-02-27_19-30",
+      "show": "Billy’s Band",
+      "price": null
+    },
+    {
+      "date": "2027-02-28",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/gosha-kuczenko-i-gruppa-gk_2027-02-28_19-00",
+      "show": "Гоша Куценко и группа ГК",
+      "price": null
+    },
+    {
+      "date": "2027-03-03",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/valerij-syutkin-i-ansambl-s-o-s-plus_2027-03-03_18-00",
+      "show": "Валерий Сюткин и ансамбль S.O.S (plus)",
+      "price": null
+    },
+    {
+      "date": "2027-03-03",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/valerij-syutkin-i-ansambl-s-o-s-plus_2027-03-03_21-00",
+      "show": "Валерий Сюткин и ансамбль S.O.S (plus)",
+      "price": null
+    },
+    {
+      "date": "2027-03-05",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/mark-gross-quartet-ssha_2027-03-05_19-30",
+      "show": "Mark Gross Quartet (США)",
+      "price": null
+    },
+    {
+      "date": "2027-03-06",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/dmitrij-noskov-i-orkestr-sergeya-bogdanova_2027-03-06_19-30",
+      "show": "Дмитрий Носков и Оркестр Сергея Богданова",
+      "price": null
+    },
+    {
+      "date": "2027-03-14",
+      "time": "19:00",
+      "url": "https://moscow.butmanclub.ru/concerts/nani-eva-i-bend_2027-03-14_19-00",
+      "show": "Нани Ева и Бэнд",
+      "price": null
+    },
+    {
+      "date": "2027-03-17",
+      "time": "18:00",
+      "url": "https://moscow.butmanclub.ru/concerts/valerij-syutkin-i-ansambl-s-o-s-plus_2027-03-17_18-00",
+      "show": "Валерий Сюткин и ансамбль S.O.S (plus)",
+      "price": null
+    },
+    {
+      "date": "2027-03-17",
+      "time": "21:00",
+      "url": "https://moscow.butmanclub.ru/concerts/valerij-syutkin-i-ansambl-s-o-s-plus_2027-03-17_21-00",
+      "show": "Валерий Сюткин и ансамбль S.O.S (plus)",
+      "price": null
+    },
+    {
+      "date": "2027-03-19",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/lyusya-svetlova-i-dzhazonutye_2027-03-19_19-30",
+      "show": "Люся Светлова и ДЖАЗонутые",
+      "price": null
+    },
+    {
+      "date": "2027-03-24",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/trio-olega-akkuratova_2027-03-24_19-30",
+      "show": "Трио Олега Аккуратова",
+      "price": null
+    },
+    {
+      "date": "2027-03-25",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/alisa-voks-i-kvartet-olega-butmana_2027-03-25_19-30",
+      "show": "Алиса Вокс и Квартет Олега Бутмана",
+      "price": null
+    },
+    {
+      "date": "2027-03-26",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2027-03-26_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2027-03-27",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/vadim-ejlenkrig-eilenkrig-crew_2027-03-27_19-30",
+      "show": "Вадим Эйленкриг & Eilenkrig Crew",
+      "price": null
+    },
+    {
+      "date": "2027-03-30",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/queentet-sergeya-mazaeva_2027-03-30_19-30",
+      "show": "QUEEN’tet Сергея Мазаева",
+      "price": null
+    },
+    {
+      "date": "2027-03-31",
+      "time": "19:30",
+      "url": "https://moscow.butmanclub.ru/concerts/queentet-sergeya-mazaeva_2027-03-31_19-30",
+      "show": "QUEEN’tet Сергея Мазаева",
+      "price": null
     }
   ]
 }

@@ -1,53 +1,82 @@
 [
   {
+    "id": "passage",
+    "name": "Florist Gump · Смоленский пассаж",
+    "address": "Смоленская площадь, 3",
+    "coords": [
+      55.7475684,
+      37.5812397
+    ],
+    "avg_price": 3000,
+    "hours": {
+      "1": "10:00-22:00",
+      "2": "10:00-22:00",
+      "3": "10:00-22:00",
+      "4": "10:00-22:00",
+      "5": "10:00-22:00",
+      "6": "10:00-22:00",
+      "7": "10:00-22:00"
+    },
+    "official_url": "https://floristgump.ru/page/contacts"
+  },
+  {
     "id": "florist-gump",
-    "name": "Florist Gump",
-    "address": "Цветной бульвар, 2, Москва",
+    "name": "Florist Gump · Легенда Цветного",
+    "address": "Цветной бульвар, 2",
     "coords": [
-      55.7683671,
-      37.6241192
+      55.76837,
+      37.62412
     ],
+    "avg_price": 3000,
     "hours": {
       "1": "09:00-21:00",
-      "6": "10:00-22:00"
+      "2": "09:00-21:00",
+      "3": "09:00-21:00",
+      "4": "09:00-21:00",
+      "5": "09:00-21:00",
+      "6": "09:00-21:00",
+      "7": "09:00-21:00"
     },
-    "avg_price": 3000,
-    "source_verified": "2026-12-18",
-    "attribution": "Данные и координаты: © OpenStreetMap contributors (ODbL)",
-    "demo_data": true
+    "official_url": "https://floristgump.ru/page/contacts"
   },
   {
-    "id": "bloom-bar",
-    "name": "Bloom Bar Moscow",
-    "address": "Озерковский переулок, Москва",
+    "id": "romanov",
+    "name": "Florist Gump · Романов Двор",
+    "address": "Романов переулок, 4, стр. 2",
     "coords": [
-      55.7410988,
-      37.6346138
+      55.753,
+      37.609
     ],
+    "avg_price": 3000,
     "hours": {
-      "1": "09:00-21:00",
-      "6": "10:00-22:00"
+      "1": "00:00-00:00",
+      "2": "00:00-00:00",
+      "3": "00:00-00:00",
+      "4": "00:00-00:00",
+      "5": "00:00-00:00",
+      "6": "00:00-00:00",
+      "7": "00:00-00:00"
     },
-    "avg_price": 2500,
-    "source_verified": "2026-12-18",
-    "attribution": "Данные и координаты: © OpenStreetMap contributors (ODbL)",
-    "demo_data": true
+    "official_url": "https://floristgump.ru/page/contacts"
   },
   {
-    "id": "flower-shop-ru",
-    "name": "Flower-shop.ru",
-    "address": "Гольяновская улица, Москва",
+    "id": "plaza",
+    "name": "Florist Gump · Новинский",
+    "address": "Новинский бульвар, 31",
     "coords": [
-      55.7746649,
-      37.7047625
+      55.756,
+      37.581
     ],
-    "hours": {
-      "1": "09:00-21:00",
-      "6": "10:00-22:00"
-    },
     "avg_price": 3000,
-    "source_verified": "2026-12-18",
-    "attribution": "Данные и координаты: © OpenStreetMap contributors (ODbL)",
-    "demo_data": true
+    "hours": {
+      "1": "10:00-22:00",
+      "2": "10:00-22:00",
+      "3": "10:00-22:00",
+      "4": "10:00-22:00",
+      "5": "10:00-22:00",
+      "6": "10:00-22:00",
+      "7": "10:00-22:00"
+    },
+    "official_url": "https://floristgump.ru/page/contacts"
   }
 ]

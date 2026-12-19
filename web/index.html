@@ -7,26 +7,25 @@
 <button id="sources">Источники и цены</button></div></header>
 <main class="wrap">
 <section id="home">
-<div class="hero"><div><small>МОСКВА &nbsp; / &nbsp; ГИД ДЛЯ ДВОИХ</small><h1>Планы <i>на двоих</i></h1>
-<p>Прогулка, ужин или джаз? Выберите дату и бюджет, а мы предложим идеи для встречи.</p>
-<button class="primary" id="random">✦ &nbsp; Удиви меня</button></div><img id="panorama" alt="Вечер на Москве-реке"></div>
+<div class="mast"><div><small>МОСКВА &nbsp; / &nbsp; ПУТЕВОДИТЕЛЬ ДЛЯ ДВОИХ</small><h1>Город <i>на двоих</i></h1></div>
+<button class="primary" id="random">✦ &nbsp; Удиви меня</button></div>
 <div class="filters"><label>Дата встречи<input id="day" type="date"></label>
 <label>Бюджет на двоих<select id="budget"><option value="">Любой бюджет</option><option value="0">Бесплатно</option><option value="2500">До 2 500 ₽</option><option value="5000">До 5 000 ₽</option><option value="10000">До 10 000 ₽</option><option value="other">Своя сумма</option></select></label>
 <label hidden id="customBox">Сумма, ₽<input id="custom" type="number" min="0" max="9999999" value="2200"></label>
 <label>Настроение<select id="mood"><option value="">Любое настроение</option><option>Романтика</option><option>Уют</option><option>Впечатления</option><option>Движение</option></select></label>
 <button id="reset">Сбросить</button></div><div class="chips" id="dates"></div>
 <div class="chips" id="kinds"></div></section>
-<section id="route" hidden><small>ПЛАНИРОВЩИК МАРШРУТОВ</small><h1>Вечер <i>по шагам</i></h1>
-<p>До трёх вариантов из 55 мест. На дорогу между остановками отводим 30 минут. Расписание и цены ориентировочные.</p>
+<section id="route" hidden><small>МОСКВА &nbsp; / &nbsp; ПЕШКОМ</small><h1>День <i>вместе</i></h1>
+<p>Выберите первое место или доверьте выбор нам. Время начала включает покупку цветов, если вы её отметили.</p>
 <form id="builder"><label>Дата<input type="date" required name="date"></label><label>Начало по Москве<input name="time" type="time" required value="17:00"></label>
 <label>На двоих, ₽<input name="budget" type="number" min="0" max="9999999" value="5000" required></label>
 <label>Район<select name="district"><option value="">Вся Москва</option><option>Центр</option><option>Арбат</option><option>Тверской</option><option>Замоскворечье</option><option>Хамовники</option><option>Сокольники</option><option>Останкинский</option><option>Басманный</option></select></label>
-<label>Настроение<select name="mood"><option value="">Любое</option><option selected>Романтика</option><option>Уют</option><option>Впечатления</option></select></label>
-<label>Исключить по меткам<input name="allergies" placeholder="Орехи, цветы"></label>
-<label><input name="taxi" type="checkbox" checked> Такси домой за 500 ₽</label>
-<label><input name="flowers" type="checkbox"> Цветы по пути</label><button class="primary">Собрать маршрут</button></form>
-<p>Учитываем только известные метки «орехи» и «цветы». Состав блюд уточните в заведении. Заезд за цветами оцениваем от центра Москвы.</p></section>
+<label>Настроение<select name="mood"><option value="">Любое</option><option>Романтика</option><option>Уют</option><option>Впечатления</option></select></label>
+<label>Мест за день<select name="count"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Первая остановка<select name="first"><option value="">Подобрать автоматически</option></select></label>
+<label><input name="taxi" type="checkbox"> Такси домой · резерв 500 ₽</label>
+<label><input name="flowers" type="checkbox"> Букет рядом · резерв 3 000 ₽</label><button class="primary">Собрать маршрут</button></form></section>
 <div class="section"><h2 id="heading">Идеи для встречи</h2><select aria-label="Сортировка" id="sort"><option>Рекомендуемые</option><option>Сначала дешевле</option><option>Сначала дороже</option><option>Сначала короче</option></select></div>
-<div id="grid"></div><footer><span id="mode"></span><a id="mobile" href="/mobile" download="Vdvoem.html">Скачать для телефона ↓</a></footer>
+<div class="spread"><aside id="atlas"><div id="mapView" aria-label="Карта Москвы"></div><div class="mapbar"><strong id="mapTitle"></strong><button id="minus" aria-label="Отдалить">−</button><button id="plus" aria-label="Приблизить">+</button><button id="fit">Все точки</button></div><div id="legend"></div></aside><div id="grid"></div></div><footer><span id="mode"></span><a id="mobile" href="/mobile" download="Vdvoem.html">Скачать для телефона ↓</a></footer>
 </main><dialog id="modal"><button aria-label="Закрыть" id="close">×</button><div id="detail"></div></dialog><div id="notice" role="status" hidden></div>
 <script src="ui.js"></script></body></html>

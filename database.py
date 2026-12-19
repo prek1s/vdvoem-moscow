@@ -43,17 +43,26 @@ def source_rows(cur, key, value, url):
             insert(cur, 'тема', key, topic, count)
 
 
-def seed(cur):
+def seed(cur, migrating=False):
     from sources import urls
     ideas, snap, points, flowers = files()
     for n, x in enumerate(ideas):
         item = {'priority': 0, 'closed': [], 'months': [], **x}
+        if migrating and cur.execute('SELECT 1 FROM идея WHERE код_идеи=%s',(x['id'],)).fetchone():
+            cur.execute("UPDATE идея SET порядок=%s,название=%s,место=%s,адрес=%s,категория=%s,настроения=%s,цена=%s,минут=%s,начать_до=%s,описание=%s,ссылка=%s,фото=%s,приоритет=%s,выходные=%s,месяцы=%s WHERE код_идеи=%s",
+                        (n,*(item[k] for k in FIELDS[1:]),x['id']))
+            continue
         insert(cur, 'идея', x['id'], n, *(item[k] for k in FIELDS[1:]))
     for key, url in urls(ideas).items():
-        source_rows(cur, key, snap[key], url)
+        if not migrating or not cur.execute('SELECT 1 FROM источник WHERE код_источника=%s',(key,)).fetchone():
+            source_rows(cur, key, snap[key], url)
     for n, x in enumerate(points + flowers):
         attrs = {k:v for k,v in x.items() if k not in
                  ('id','name','type','coords','avg_price','avg_check_2','duration')}
+        if migrating and cur.execute('SELECT 1 FROM точка WHERE код_точки=%s',(x['id'],)).fetchone():
+            cur.execute("UPDATE точка SET порядок=%s,название=%s,вид=%s,широта=%s,долгота=%s,цена=%s,минут=%s,свойства=%s WHERE код_точки=%s",
+                        (n,x['name'],x.get('type','Цветы'),*x['coords'],x.get('avg_price',x.get('avg_check_2')),x.get('duration',15),json.dumps(attrs),x['id']))
+            continue
         insert(cur, 'точка', x['id'], n, x['name'], x.get('type','Цветы'), *x['coords'],
                x.get('avg_price', x.get('avg_check_2')), x.get('duration',15),
                json.dumps(attrs, ensure_ascii=False))
@@ -65,13 +74,18 @@ def init():
         db.execute('LOCK TABLE идея IN EXCLUSIVE MODE')
         if not db.execute('SELECT 1 FROM идея LIMIT 1').fetchone():
             seed(db)
+        elif not db.execute("SELECT 1 FROM источник WHERE код_источника='kino'").fetchone():
+            # Сохраняем старые точки, на которые могут ссылаться личные планы.
+            db.execute("UPDATE идея SET порядок=-порядок-1 WHERE порядок>=0")
+            db.execute("UPDATE точка SET порядок=-порядок-1 WHERE порядок>=0")
+            seed(db,migrating=True)
 
 
 def load():
     with connect() as db:
         db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
         ideas, points, flowers, snap = [], [], [], {}
-        for key, _, *row in db.execute('SELECT * FROM идея ORDER BY порядок'):
+        for key, _, *row in db.execute('SELECT * FROM идея WHERE порядок>=0 ORDER BY порядок'):
             item = dict(zip(FIELDS, [key]+row))
             item['last'] = item['last'].strftime('%H:%M')
             ideas.append(item)
@@ -85,7 +99,7 @@ def load():
         for key, link, start, title, price, scene, other, fee in db.execute('SELECT * FROM событие ORDER BY начало, ссылка'):
             snap[key]['data'].append(dict(date=str(start.date()), time=start.strftime('%H:%M'),
                                           url=link, show=title, price=price, scene=scene, other=other, fee=fee))
-        for key, _, name, kind, lat, lon, price, minutes, props in db.execute('SELECT * FROM точка ORDER BY порядок'):
+        for key, _, name, kind, lat, lon, price, minutes, props in db.execute('SELECT * FROM точка WHERE порядок>=0 ORDER BY порядок'):
             item = dict(props, id=key, name=name, coords=[lat,lon])
             if kind == 'Цветы':
                 flowers.append(dict(item, avg_price=price))

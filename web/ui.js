@@ -1,10 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id), offline=window.offline;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const kinds=['Все','Еда','Прогулки','Музыка','Культура','Активности'];
-const img=n=>offline?offline.images[n]:n+'.webp';
+const kinds=['Все','Еда','Прогулки','Музыка','Культура','Активности','Кино'];
+const img=n=>offline?offline.images[n]:n+(n>=20?'.jpg':'.webp');
 const money=n=>n===null?'Цена неизвестна':n?Number(n).toLocaleString('ru-RU')+' ₽':'Бесплатно';
-const price=c=>(c.start&&!c.steps&&c.price?'от ':'')+money(c.price);
+const price=c=>(c.kind==='Еда'||c.steps&&c.price?'≈ ':'')+(c.start&&!c.steps&&c.price?'от ':'')+money(c.price);
 const date=d=>new Date(d+'T12:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'});
 const fmt=s=>date(s.slice(0,10))+' в '+s.slice(11,16);
 const stamp=()=>new Date(Date.now()+10800000).toISOString().slice(0,16);
@@ -44,7 +44,7 @@ function allowed(x,day,time){
   if(x.start)return x.start===day+'T'+time&&x.start>stamp();
   const d=new Date(day+'T12:00Z');
   return day+'T'+time>stamp()&&!(x.closed||[]).includes((d.getUTCDay()+6)%7)
-    &&(!x.months?.length||x.months.includes(d.getUTCMonth()+1))&&time<x.last;
+    &&(!x.months?.length||x.months.includes(d.getUTCMonth()+1))&&time>=(x.opens||"00:00")&&time<x.last;
 }
 function localIdeas(day,budget,mood){
   let groups=kinds.map(()=>[]);
@@ -99,9 +99,88 @@ async function refresh(){
   }catch(e){if(req===ticket){list=[];paint();empty(e.message);}}
 }
 const favorite=x=>state.favs.some(c=>c.id===x.id);
+let focusIndex=null,zoom=12,center=[0,0],drag;
+const project=([lat,lon])=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
+function drawMap(index=null,fit=true){
+  focusIndex=index;
+  const box=$('mapView'),selected=list[index]||(view==='Маршрут'?list[0]:null);
+  const pts=(selected?.steps||(selected?[selected]:list)).filter(x=>x.coords);
+  $('atlas').hidden=!pts.length;
+  if(!pts.length)return;
+  const w=box.clientWidth,h=box.clientHeight;
+  const projected=pts.map(p=>project(p.coords));
+  if(fit){
+    const bounds=[0,1].map(j=>[Math.min(...projected.map(p=>p[j])),Math.max(...projected.map(p=>p[j]))]);
+    center=bounds.map(([a,b])=>(a+b)/2);
+    zoom=15;
+    while(zoom>8&&bounds.some(([a,b],j)=>(b-a)*256*2**zoom>(j?h:w)-85))zoom--;
+  }
+  const scale=256*2**zoom,left=center[0]*scale-w/2,top=center[1]*scale-h/2;
+  let html='';
+  for(let x=Math.floor(left/256);x*256<left+w;x++)for(let y=Math.floor(top/256);y*256<top+h;y++){
+    html+='<img alt="" draggable="false" style="left:'+(256*x-left)+'px;top:'+(256*y-top)+'px" src="https://tile.openstreetmap.org/'+zoom+'/'+x+'/'+y+'.png">';
+  }
+  const xy=projected.map(([x,y])=>[x*scale-left,y*scale-top]);
+  if(selected?.steps)html+='<svg width="100%" height="100%"><polyline fill="none" stroke="#902c46" stroke-dasharray="6 4" stroke-width="4" points="'+xy.map(p=>p.join(',')).join(' ')+'"/></svg>';
+  const seen=new Set(),clusters=[];
+  if(!selected?.steps){
+    xy.forEach(([x,y],i)=>{
+      if(seen.has(pts[i].coords.join(',')))return;
+      seen.add(pts[i].coords.join(','));
+      const group=clusters.find(g=>Math.hypot(g.x-x,g.y-y)<32);
+      if(group&&zoom<17)group.size++;
+      else clusters.push({i,x,y,size:1});
+    });
+    seen.clear();
+  }
+  xy.forEach(([x,y],i)=>{
+    const p=pts[i],key=p.coords.join(',');
+    if(seen.has(key)&&!selected?.steps)return;
+    const group=clusters.find(g=>g.i===i);
+    if(!selected?.steps&&!group){seen.add(key);return;}
+    if(seen.has(key))x+=30;
+    seen.add(key);
+    html+='<button class="pin" data-pin="'+i+'" title="'+esc(group?.size>1?'Приблизить':p.name||p.title)+'" style="left:'+x+'px;top:'+y+'px">'+(selected?.steps?i+1:group.size>1?group.size:'♥')+'</button>';
+  });
+  box.innerHTML=html+'<a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+  box.querySelectorAll('img').forEach(im=>im.onerror=()=>{im.hidden=true;box.dataset.missing='Без подложки · проверьте интернет';});
+  delete box.dataset.missing;
+  $('mapTitle').textContent=selected?.title||'Москва · '+seen.size+' мест';
+  $('legend').innerHTML=selected?.steps?pts.map((p,i)=>'<div><b>'+(i+1)+' · '+p.time+'</b> '+link(p.url,p.name)+(p.travel?' · '+p.travel+' мин в пути':'')+'</div>').join('')+link('https://yandex.ru/maps/?rtt=pd&rtext='+pts.map(p=>p.coords.join(',')).join('~'),'Проверить путь ↗'):selected?link(map(selected),selected.address):'Число приближает карту, сердце открывает место';
+  box.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{
+    const p=pts[+b.dataset.pin];
+    if(clusters.find(g=>g.i===+b.dataset.pin)?.size>1){
+      center=project(p.coords);zoom=Math.min(17,zoom+2);drawMap(focusIndex,false);return;
+    }
+    if(selected?.steps){$('legend').children[b.dataset.pin].querySelector('a').click();return;}
+    const same=list.filter(x=>x.coords?.join(',')===p.coords.join(','));
+    if(same.length===1)return detail(list.indexOf(p));
+    $('legend').innerHTML=same.map(x=>'<button data-idea="'+list.indexOf(x)+'">'+esc((x.time||'')+' '+x.title)+'</button>').join('');
+    $('legend').querySelectorAll('button').forEach(a=>a.onclick=()=>detail(+a.dataset.idea));
+  });
+}
+$('fit').onclick=()=>drawMap();
+for(const id of ['plus','minus'])$(id).onclick=()=>{zoom=Math.min(17,Math.max(8,zoom+(id==='plus'?1:-1)));drawMap(focusIndex,false);};
+$('mapView').onpointerdown=e=>{
+  if(e.target.closest('button,a'))return;
+  drag=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId);
+};
+$('mapView').onpointerup=e=>{
+  if(!drag)return;
+  center=center.map((v,i)=>v+(drag[i]-[e.clientX,e.clientY][i])/(256*2**zoom));
+  drag=null;drawMap(focusIndex,false);
+};
+$('mapView').onpointercancel=()=>drag=null;
+window.addEventListener('resize',()=>drawMap(focusIndex));
 function paint(){
-  $('heading').innerHTML=(view==='Идеи'?'Идеи для встречи':view==='Маршрут'?'Варианты вечера':view)+` <span>${list.length}</span>`;
+  $('heading').innerHTML=(view==='Идеи'?'Куда пойти':view==='Маршрут'?'Варианты маршрута':view)+` <span>${list.length}</span>`;
   $('random').disabled=!list.length;
+  drawMap();
+  if(!list.length&&kind==='Кино'&&view==='Идеи'){
+    empty('Нет сеансов по выбранным условиям. Проверьте дату и бюджет или обновите афишу в разделе «Источники и цены».');
+    $('grid').firstChild.insertAdjacentHTML('beforeend',link('https://cinema1909.ru/schedule','Расписание кинотеатра ↗'));
+    return;
+  }
   if(!list.length)return empty(view==='Идеи'?'Подходящих идей нет.':view==='Маршрут'?'Задайте условия и соберите маршрут.':'Здесь пока пусто.');
   $('grid').innerHTML=list.map((x,i)=>`<article>
     <button class="cover" data-open="${i}" aria-label="Подробнее о встрече"><img loading="lazy" src="${img(x.pic)}" alt=""></button>
@@ -110,12 +189,13 @@ function paint(){
     <h3><button data-open="${i}">${esc(x.title)}</button></h3>
     ${view==='Мои планы'||x.start?'<div class="when">'+fmt(view==='Мои планы'?state.plans[i].start:x.start)+'</div>':''}
     <p>${esc(x.steps?x.steps.map(s=>s.name).join(' → '):x.address)}${x.rating!=null?'<br>★ '+x.rating+' / 10 · Отзывов '+x.sample+' из '+x.total:''}</p>
-    <div class="row"><strong>${price(x)}</strong>${x.duration} мин</div></div></article>`).join('');
+    <div class="row"><strong>${price(x)}</strong>${x.duration} мин</div><button class="locate" data-locate="${i}">${x.steps?'Показать путь':'На карте'} ↗</button></div></article>`).join('');
 }
 $('grid').onclick=e=>{
   const b=e.target.closest('button');
   if(!b)return;
-  if(b.dataset.open!=null)detail(+b.dataset.open);
+  if(b.dataset.locate!=null){drawMap(+b.dataset.locate);$('atlas').scrollIntoView({block:'nearest',behavior:'smooth'});}
+  if(b.dataset.open!=null){if(list[b.dataset.open].steps)drawMap(+b.dataset.open);detail(+b.dataset.open);}
   if(b.dataset.fav!=null){
     const c=list[b.dataset.fav];
     if(favorite(c))state.favs=state.favs.filter(x=>x.id!==c.id);else state.favs.push(c);
@@ -133,19 +213,27 @@ function detail(i,random=false){
   const c=list[i], entry=view==='Мои планы'?state.plans[i]:null;
   const start=entry?.start||c.start||$('day').value+'T'+(c.last<='18:15'?'13:00':'18:15');
   const lock=c.start?'disabled':'';
-  const breakdown=c.steps?`<ol>${c.steps.map(s=>`<li>${s.time} · ${link(s.url,s.name)} · ${money(s.cost)}</li>`).join('')}</ol>${c.taxi?'Такси домой · '+money(c.taxi):'Без такси'}<p>Старт организатора в ${c.depart}. Встреча в ${c.time}.</p>`:'';
+  const breakdown=c.steps?`<ol>${c.steps.map(s=>`<li>${s.travel?'<div class="leg">↓ '+s.travel+' мин пешком · '+(s.km<0.01?'в одном здании':s.km+' км по прямой')+'</div>':''}${s.time} · ${link(s.url,s.name)} · ${money(s.cost)}</li>`).join('')}</ol>${c.taxi?'Такси домой · '+money(c.taxi):'Без такси'}<p>Старт организатора в ${c.depart}. Встреча в ${c.time}. ${c.finish?'Конец в '+c.finish+'.':''}</p>`:'';
   modal(`<img src="${img(c.pic)}" alt=""><h2>${esc(c.title)}</h2>
   <b>${price(c)} · ${c.duration} мин</b><p>${esc(desc(c))}</p>
-  ${link(map(c),'На карте')} &nbsp; ${link(c.url,'Сайт площадки')}
+  ${link(map(c),'На карте')} &nbsp; ${link(c.url,'Источник')}
+  ${c.photo?'<p>'+link(c.photo.source,'Фото · '+(c.photo.author||'Wikimedia Commons'))+' '+link(c.photo.license[0],'Лицензия')+'</p>':''}
   <p>${esc(c.note)} ${esc(c.fee||'')}</p>${breakdown}
   ${c.mentions?`<p>★ ${c.rating} из 10. Изучено ${c.sample} из ${c.total} отзывов.<br>${Object.entries(c.mentions).map(([k,v])=>esc(k)+' '+v).join(' · ')}<br>Числа показывают частоту упоминаний.</p>`:''}
   <div class="row"><label>Дата<input type="date" id="meetDay" min="${stamp().slice(0,10)}" value="${start.slice(0,10)}" ${lock}></label>
   <label>Время встречи, МСК<input type="time" id="meetTime" value="${start.slice(11)}" ${lock}></label></div>
-  <p>${c.start?'Время задано программой встречи.':'Начало до '+c.last+' МСК'}</p>
+  <p>${c.start?'Время задано программой встречи.':'Начало с '+(c.opens||'00:00')+' до '+c.last+' МСК'}</p>
   <div class="actions">${!entry||!c.start?`<button class="primary" id="save">${entry?'Перенести':'Добавить в планы'}</button>`:''}
   ${random&&list.length>1?'<button id="again">Ещё вариант</button>':''}
   ${entry?'<button id="calendar">В календарь</button><button id="invite">Приглашение</button><button id="remove">Удалить</button>':''}</div>
+  ${!offline&&!c.start&&c.coords?'<button id="beginHere" class="link">Начать маршрут отсюда →</button>':''}
   <textarea id="copy" hidden readonly></textarea>`);
+  if($('beginHere'))$('beginHere').onclick=()=>{
+    const f=$('builder').elements;
+    f.first.value=c.id;f.date.value=$('meetDay').value;f.time.value=$('meetTime').value;
+    f.district.value=f.mood.value='';f.budget.value=Math.max(Number(f.budget.value),c.price);
+    $('modal').close();switchTo('Маршрут');
+  };
   if($('again'))$('again').onclick=surprise;
   if($('save'))$('save').onclick=()=>{
     const d=$('meetDay').value,t=$('meetTime').value,s=d+'T'+t;
@@ -231,19 +319,19 @@ $('builder').onsubmit=async e=>{
   e.preventDefault();
   const form=e.target,q=Object.fromEntries(new FormData(form));
   q.budget=Number(q.budget);q.taxi=!!q.taxi;q.wants_flowers=!!q.flowers;
-  q.allergies=q.allergies.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
   const req=++ticket;
   try{
-    if(q.allergies.some(s=>!['орехи','орех','nuts','цветы','flowers'].includes(s)))throw Error('Поддерживаются только метки «орехи» и «цветы».');
     const data=await api('/api/generate',q);
     if(req!==ticket)return;
     list=data.plans.map(({evening:r,invite:v},i)=>{
-      const steps=r.timeline,main=steps.at(-1),first=steps.find(s=>s.type!=='Цветы');
-      const delta=steps[0].type==='Цветы'?45:0;
-      const start=new Date(Date.parse(q.date+'T'+q.time+':00Z')+delta*60000).toISOString().slice(0,16);
-      return {id:'route/'+steps.map(s=>s.id).join('/')+'/'+r.taxi_cost,kind:'Маршрут',title:main.name,venue:v.meeting_point,
-        address:v.address,pic:[14,1,7][i],steps,price:r.total_cost,duration:r.total_duration-delta,start,
-        taxi:r.taxi_cost,depart:q.time,time:first.time,note:'Заложено 30 минут между остановками. Длительность встречи указана без покупки цветов.'};
+      const steps=r.timeline,first=steps.find(s=>s.type!=='Цветы');
+      const delta=steps[0].type==='Цветы'?15+first.travel:0;
+      const start=q.date+'T'+first.time;
+      return {id:'route/'+steps.map(s=>s.id).join('/')+'/'+r.taxi_cost+'/'+q.date+'/'+q.time,kind:'Маршрут',title:first.name,venue:v.meeting_point,
+        address:v.address,pic:first.pic,coords:first.coords,steps,price:r.total_cost,duration:r.total_duration-delta,start,
+        taxi:r.taxi_cost,depart:q.time,time:first.time,finish:r.finish,
+        note:(r.flower_missing?'Не нашли открытый салон в пределах 1,2 км с учётом бюджета. Букет не включён. ':'')+
+        'Время пешком приблизительное. Расстояния по прямой, линия на карте показывает порядок остановок.'};
     });paint();
   }catch(err){if(req!==ticket)return;list=[];paint();empty(err.message);}
   $('heading').scrollIntoView({behavior:'smooth'});
@@ -252,7 +340,7 @@ async function sources(){
   try{
     const rows=offline?offline.info:await api('/sources');
     modal(`<h2>Источники и цены</h2><p>Все цены ориентировочные, на двоих. Проверяйте условия у площадки. У ресторанов средний чек умножен на два.</p>
-    ${rows.map(x=>`<p>${link(x.url,x.name)}<br>${x.stamp.replace('T',' ')} МСК · ${x.events?'Концертов':'Отзывов'} ${x.count}</p>`).join('')}
+    ${rows.map(x=>`<p>${link(x.url,x.name)}<br>${x.stamp.replace('T',' ')} МСК · ${x.events?'Сеансов и концертов':'Отзывов'} ${x.count}</p>`).join('')}
     ${offline?'Для обновления скачайте новую копию в настольной версии.':'<button class="primary" id="update">Обновить данные</button>'}<p id="status"></p>`);
     if(!offline)$('update').onclick=async()=>{
       const b=$('update');b.disabled=true;b.textContent='Обновляем…';
@@ -273,7 +361,12 @@ function reset(){
   refresh();
 }
 async function boot(){
-  $('panorama').src=img(1);
+  if(!offline){
+    const choices=await api('/api/catalog');
+    for(const p of choices.sort((a,b)=>a.name.localeCompare(b.name,'ru'))){
+      $('builder').elements.first.add(new Option(p.name,p.id));
+    }
+  }
   $('mobile').hidden=$('routeTab').hidden=!!offline;
   $('sources').onclick=sources;
   $('reset').onclick=reset;

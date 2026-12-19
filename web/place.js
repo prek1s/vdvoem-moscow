@@ -23,7 +23,7 @@ function renderPlace(place) {
     document.getElementById('place-moods').textContent = (place.moods || []).join(', ') || 'Не указано';
 
     const image = document.getElementById('place-image');
-    image.src = place.image || fallbackImage;
+    image.src = place.pic==null?fallbackImage:'/'+place.pic+(place.pic>=20?'.jpg':'.webp');
     image.alt = place.name;
 
     document.getElementById('place-rating').textContent = place.rating ? `★ ${place.rating}` : 'Рейтинг уточняется';

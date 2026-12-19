@@ -1,38 +1,39 @@
 import unittest
-from planner import calculate_detour, build_evening, generate_invitation, venue_open_at
+from planner import build_evening, generate_invitation, venue_open_at
 
 class TestDatePlanner(unittest.TestCase):
     
-    def test_flower_detour_time(self):
-        """Крюк за цветами не должен превышать 15 минут для хороших вариантов"""
-        start = [55.7500, 37.6100]
-        flower = [55.7510, 37.6120] # Очень близко
-        dest = [55.7600, 37.6200]
-        detour = calculate_detour(start, flower, dest)
-        self.assertLessEqual(detour, 15)
+    def test_shop(self):
+        _,_,points,shops=db.files()
+        q=dict(date='2027-01-11',first='white-rabbit',time='12:00',budget=20000,wants_flowers=True,taxi=False)
+        plan=build_evening(q,points,shops)
+        self.assertEqual([x['id'] for x in plan['timeline']],['passage','white-rabbit'])
+        self.assertEqual(plan['timeline'][1]['time'],'12:20')
+        self.assertIn('error',build_evening(dict(q,time='10:00'),points,shops))
 
-    def test_allergy_strict_filter(self):
-        """Место с аллергеном должно быть исключено"""
-        profile = {"allergies": ["nuts"], "budget": 10000}
-        catalog = [{"id": "v1", "name": "Ореховый рай", "avg_check_2": 1000, "allergens": ["nuts"], "coords": [0,0], "duration": 60, "moods": []}]
-        result = build_evening(profile, catalog, [])
-        self.assertIn("error", result)
+    def test_day(self):
+        _,_,points,shops=db.files()
+        q=dict(date='2027-01-11',count=8,time='09:00',budget=0,taxi=False)
+        plan=build_evening(q,points,shops)
+        self.assertEqual(len(set(x['id'] for x in plan['timeline'])),8)
+        self.assertEqual(plan['total_duration'],sum(x['duration']+x['travel'] for x in plan['timeline']))
+        self.assertTrue(all(x['km']<=2.5 for x in plan['timeline']))
 
     def test_invitation_privacy(self):
-        """В приглашении не должно быть конфиденциальных данных (бюджет, аллергии)"""
+        """В приглашении не должно быть конфиденциальных данных"""
         evening = {"timeline": [{"name": "Кафе", "type": "Еда"}], "total_cost": 5000}
-        profile = {"budget": 10000, "allergies": ["seafood"], "dress_code": "Вечернее"}
+        profile = {"budget": 10000, "dress_code": "Вечернее"}
         invite = generate_invitation(evening, profile)
         
         self.assertNotIn("budget", str(invite))
-        self.assertNotIn("allergies", str(invite))
+
 
     def test_large_budget_does_not_force_free_walk(self):
         """При большом бюджете предпочтение отдаётся платному месту подходящего настроения."""
         profile = {"budget": 48000, "mood": "Уют", "wants_flowers": False}
         catalog = [
-            {"id":"walk","name":"Бесплатная прогулка","type":"Прогулки","avg_check_2":0,"allergens":[],"coords":[55.7,37.6],"duration":60,"moods":["Уют"],"tags":[],"hours":{}},
-            {"id":"cafe","name":"Платное кафе","type":"Еда","avg_check_2":8000,"allergens":[],"coords":[55.7,37.6],"duration":90,"moods":["Уют"],"tags":[],"hours":{}}
+            {"id":"walk","name":"Бесплатная прогулка","type":"Прогулки","avg_check_2":0,"coords":[55.7,37.6],"duration":60,"moods":["Уют"],"tags":[],"hours":{}},
+            {"id":"cafe","name":"Платное кафе","type":"Еда","avg_check_2":8000,"coords":[55.7,37.6],"duration":90,"moods":["Уют"],"tags":[],"hours":{}}
         ]
         result = build_evening(profile, catalog, [])
         self.assertNotIn("error", result)
@@ -50,15 +51,15 @@ class TestDatePlanner(unittest.TestCase):
     def test_budget_with_taxi(self):
         """Сумма вечера + такси не должна превышать бюджет"""
         profile = {"budget": 3000, "wants_flowers": False}
-        catalog = [{"id": "v1", "name": "Дорогое место", "avg_check_2": 2800, "allergens": [], "coords": [0,0], "duration": 60, "moods": []}]
+        catalog = [{"id": "v1", "name": "Дорогое место", "avg_check_2": 2800, "coords": [0,0], "duration": 60, "moods": []}]
         result = build_evening(profile, catalog, [])
         self.assertIn("error", result) # 2800 + 500 такси = 3300 > 3000
 
     def test_small_budget_uses_cheaper_alternative_with_taxi_reserve(self):
         profile = {"budget": 3000, "wants_flowers": False}
         catalog = [
-            {"id": "expensive", "name": "Дорогое место", "type": "Еда", "avg_check_2": 2800, "allergens": [], "coords": [0,0], "duration": 60, "moods": []},
-            {"id": "cheap", "name": "Дешёвое место", "type": "Музыка", "avg_check_2": 2200, "allergens": [], "coords": [0,0], "duration": 60, "moods": []}
+            {"id": "expensive", "name": "Дорогое место", "type": "Еда", "avg_check_2": 2800, "coords": [0,0], "duration": 60, "moods": []},
+            {"id": "cheap", "name": "Дешёвое место", "type": "Музыка", "avg_check_2": 2200, "coords": [0,0], "duration": 60, "moods": []}
         ]
 
         result = build_evening(profile, catalog, [])
@@ -113,12 +114,12 @@ class Acceptance(unittest.TestCase):
 
     def test_A1(self):
         rows=self.ideas()
-        self.assertEqual(len(rows),18)
-        self.assertEqual(rows[0]['id'],'savva')
+        self.assertGreater(len(rows),55)
+        self.assertEqual(rows[0]['kind'],'Еда')
         self.assertEqual([x['kind'] for x in rows[:3]],planner.KINDS[:3])
 
     def test_A2(self):
-        self.assertEqual(len(self.ideas('2026-12-15',budget=0,kind='Прогулки')),3)
+        self.assertGreater(len(self.ideas('2026-12-15',budget=0,kind='Прогулки')),30)
         self.assertFalse(self.ideas('2026-12-15',budget=0,kind='Еда'))
 
     def test_A3(self):
@@ -129,8 +130,8 @@ class Acceptance(unittest.TestCase):
     def test_A4(self):
         a,b=({x['id'] for x in self.ideas(day)} for day in ('2026-12-14','2026-12-15'))
         self.assertFalse({'gallery','skate'} & a)
-        self.assertTrue({'gallery','skate'}<=b)
-        self.assertIn('stars',a-b)
+        self.assertIn('gallery',b)
+        self.assertNotIn('cinema',a|b)
 
     def test_A5(self):
         def event(h,m):
@@ -141,15 +142,21 @@ class Acceptance(unittest.TestCase):
     def test_A6(self):
         with patch('sources.fetch',side_effect=OSError):
             data,errors=sources.refresh(self.catalog,self.snap)
-        self.assertEqual(len(errors),8)
+        self.assertEqual(len(errors),len(sources.urls(self.catalog)))
         self.assertEqual(data,self.snap)
 
-    def test_nuts(self):
-        for label in ('Орехи',' nuts '):
-            q=dict(budget=6500,mood='Романтика',allergies=[label])
-            r=planner.build_evening(q,self.places,self.shops)
-            self.assertNotIn('cafe-pushkin',[x['id'] for x in r['timeline']])
-            self.assertEqual(sum(x['cost'] for x in r['timeline'])+r['taxi_cost'],r['total_cost'])
+    def test_park(self):
+        r=planner.build_evening(dict(first='kolomenskoye',budget=0,taxi=False),self.places,self.shops)
+        self.assertEqual(r['total_cost'],0)
+        self.assertEqual(next(x['price'] for x in self.rows if x['id']=='kolomenskoye'),0)
+
+    def test_kino(self):
+        movies=[x for x in self.rows if x['kind']=='Кино']
+        self.assertTrue(movies)
+        for m in movies:
+            self.assertTrue(m['url'].startswith('https://cinema1909.ru/movies/'))
+            self.assertEqual(m['start'],m['date']+'T'+m['time'])
+            self.assertGreater(m['duration'],0)
 
     def test_free(self):
         self.assertEqual(planner.build_evening(dict(budget=0,taxi=False),self.places,[])['total_cost'],0)

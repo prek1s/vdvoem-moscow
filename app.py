@@ -23,7 +23,7 @@ PORTS=range(18761,18773)
 WEB=db.ROOT/'web'
 CACHE=Path(os.getenv('LOCALAPPDATA') or Path.home())/'Vdvoem'/'mirny'/'snapshot.json'
 LOCK=threading.Lock()
-NAMES={'kozlov':'Клуб Алексея Козлова','butman':'Джаз-клуб Игоря Бутмана'}
+NAMES={'kino':'Кинотеатр «Художественный»','kozlov':'Клуб Алексея Козлова','butman':'Джаз-клуб Игоря Бутмана'}
 mode='PostgreSQL' if db.DSN else 'Локальный каталог'
 
 
@@ -47,9 +47,24 @@ def load():
     links=db.read('place_links')
     for point in points:
         point['url']='https://yandex.ru/maps/?text='+quote(point['name']+' Москва')
-        point['official_url']=links.get(point['name'])
+        point.setdefault('official_url',links.get(point['name']))
     NAMES.update({x['id']:x['venue'] for x in catalog})
-    rows=planner.cards(catalog,snapshot)
+    rebuild()
+
+
+def rebuild():
+    global rows
+    photos=db.read('photos')
+    fresh=planner.cards(catalog,snapshot)
+    by_id={x['id']:x for x in fresh}
+    for p in points:
+        card=by_id.get(p.get('idea'))
+        if card:
+            p['avg_check_2']=card['price']
+            card.update(coords=p['coords'],opens=p['hours'].get('2','').split('-')[0])
+    for card in fresh:
+        card['photo']=photos.get(str(card['pic']))
+    rows=fresh
 
 
 def refresh():
@@ -64,7 +79,8 @@ def refresh():
             tmp.replace(CACHE)
         except OSError:
             warning='Новые данные доступны до закрытия приложения.'
-    snapshot,rows=data,planner.cards(catalog,data)
+    snapshot=data
+    rebuild()
     return dict(total=len(data),errors=[NAMES[k] for k in failed],warning=warning)
 
 
@@ -85,7 +101,7 @@ def page(offline=False):
             return 'data:'+mimetypes.guess_type(f.name)[0]+';base64,'+base64.b64encode(f.read_bytes()).decode()
         css=(WEB/'style.css').read_text('utf8').replace('manrope.ttf',uri(WEB/'manrope.ttf'))
         html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
-        payload=dict(rows=rows,info=info(),images={f.stem:uri(f) for f in WEB.glob('*.webp')})
+        payload=dict(rows=rows,info=info(),images={f.stem:uri(f) for f in WEB.iterdir() if f.suffix in ('.webp','.jpg')})
         html=html.replace('src="icon.svg"','src="'+uri(WEB/'icon.svg')+'"').replace('href="icon.svg"','href="'+uri(WEB/'icon.svg')+'"')
         html=html.replace('<script src="ui.js"></script>','<script>window.offline='+
                           json.dumps(payload,ensure_ascii=False).replace('<',r'\u003c')+';\n'+
@@ -100,7 +116,8 @@ def generate(q):
         raise ValueError('Проверьте бюджет.')
     if datetime.fromisoformat(q['date']+'T'+q['time'])<=sources.now():
         raise ValueError('Начало маршрута должно быть в будущем.')
-    q={k:q[k] for k in ('date','time','district','mood','budget','taxi','wants_flowers','allergies') if k in q}
+    q={k:q[k] for k in ('date','time','district','mood','budget','taxi','wants_flowers','count','first') if k in q}
+    q.setdefault('taxi',False)
     q['excluded_ids']=[]
     plans=[]
     for _ in range(3):
@@ -170,7 +187,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/flowers':
                 return self.send(flowers)
             if path in ('/api/tips','/api/events'):
-                return self.send(db.read(path[5:]))
+                return self.send(dict(events=[x for x in rows if x.get('start','')>sources.now().isoformat()]) if path=='/api/events' else db.read('tips'))
             if path.startswith(('/place/','/api/place/')):
                 point=next((x for x in points if x['id']==path.split('/')[-1]),None)
                 if point and path.startswith('/api'):
@@ -178,7 +195,7 @@ class Handler(BaseHTTPRequestHandler):
                 if point:
                     path='/place.html'
             f=WEB/path[1:]
-            if f.parent==WEB and f.suffix in ('.js','.css','.html','.svg','.webp','.ttf','.ico') and f.is_file():
+            if f.parent==WEB and f.suffix in ('.js','.css','.html','.svg','.webp','.jpg','.ttf','.ico') and f.is_file():
                 return self.send(f.read_bytes(),200,mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
         self.send({'error':'Нет такой страницы'},404)
 
@@ -201,6 +218,18 @@ def main():
         db.DSN=portable.start()
     mode='PostgreSQL' if db.DSN else 'Локальный каталог'
     load()
+    if '--export' not in sys.argv and snapshot['kino']['stamp'][:10]<str(sources.now().date()):
+        def daily_movies():
+            with LOCK:
+                try:
+                    value=sources.fetch('kino',sources.CLUBS['kino'])
+                    if db.DSN:
+                        db.update('kino',value,sources.CLUBS['kino'])
+                    snapshot['kino']=value
+                    rebuild()
+                except Exception:
+                    pass  # Последние опубликованные сеансы остаются доступны.
+        threading.Thread(target=daily_movies,daemon=True).start()
     if '--export' in sys.argv:
         Path('Vdvoem.html').write_bytes(page(True))
         return
