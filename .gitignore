@@ -3,7 +3,6 @@ __pycache__/
 .env
 *.pass
 *.log
-*.exe
 *.mp4
 postgres/
 build/
