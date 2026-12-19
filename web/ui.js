@@ -8,7 +8,7 @@ const price=c=>(c.kind==='Еда'||c.steps&&c.price?'≈ ':'')+(c.start&&!c.step
 const date=d=>new Date(d+'T12:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'});
 const fmt=s=>date(s.slice(0,10))+' в '+s.slice(11,16);
 const stamp=()=>new Date(Date.now()+10800000).toISOString().slice(0,16);
-const map=c=>'https://yandex.ru/maps/?text='+encodeURIComponent('Москва '+c.address);
+const map=c=>'https://yandex.ru/maps/213/moscow/?text='+encodeURIComponent('Москва '+c.address);
 const link=(url,title)=>/^https?:\/\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`:'';
 const desc=c=>c.address.startsWith(c.venue)?c.address:c.venue+' · '+c.address;
 let view='Идеи',kind='',list=[],ticket=0,last='',pg=false,profile,state={favs:[],plans:[]},timer;
@@ -215,8 +215,9 @@ function detail(i,random=false){
   const lock=c.start?'disabled':'';
   const breakdown=c.steps?`<ol>${c.steps.map(s=>`<li>${s.travel?'<div class="leg">↓ '+s.travel+' мин пешком · '+(s.km<0.01?'в одном здании':s.km+' км по прямой')+'</div>':''}${s.time} · ${link(s.url,s.name)} · ${money(s.cost)}</li>`).join('')}</ol>${c.taxi?'Такси домой · '+money(c.taxi):'Без такси'}<p>Старт организатора в ${c.depart}. Встреча в ${c.time}. ${c.finish?'Конец в '+c.finish+'.':''}</p>`:'';
   modal(`<img src="${img(c.pic)}" alt=""><h2>${esc(c.title)}</h2>
+  ${c.coords||c.steps?'<button class="link" id="showMap">'+(c.steps?'Карта маршрута':'Показать на карте')+'</button>':''}
   <b>${price(c)} · ${c.duration} мин</b><p>${esc(desc(c))}</p>
-  ${link(map(c),'На карте')} &nbsp; ${link(c.url,'Источник')}
+  ${link(map(c),'Яндекс Карты ↗')} &nbsp; ${link(c.url,'Источник')}
   ${c.photo?'<p>'+link(c.photo.source,'Фото · '+(c.photo.author||'Wikimedia Commons'))+' '+link(c.photo.license[0],'Лицензия')+'</p>':''}
   <p>${esc(c.note)} ${esc(c.fee||'')}</p>${breakdown}
   ${c.mentions?`<p>★ ${c.rating} из 10. Изучено ${c.sample} из ${c.total} отзывов.<br>${Object.entries(c.mentions).map(([k,v])=>esc(k)+' '+v).join(' · ')}<br>Числа показывают частоту упоминаний.</p>`:''}
@@ -228,6 +229,11 @@ function detail(i,random=false){
   ${entry?'<button id="calendar">В календарь</button><button id="invite">Приглашение</button><button id="remove">Удалить</button>':''}</div>
   ${!offline&&!c.start&&c.coords?'<button id="beginHere" class="link">Начать маршрут отсюда →</button>':''}
   <textarea id="copy" hidden readonly></textarea>`);
+  if($('showMap'))$('showMap').onclick=()=>{
+    $('modal').close();
+    drawMap(i);
+    $('atlas').scrollIntoView({block:'center',behavior:'smooth'});
+  };
   if($('beginHere'))$('beginHere').onclick=()=>{
     const f=$('builder').elements;
     f.first.value=c.id;f.date.value=$('meetDay').value;f.time.value=$('meetTime').value;
